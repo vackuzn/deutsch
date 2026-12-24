@@ -18,6 +18,8 @@ export const MODES: Record<ModeId, ModeInfo> = {
 };
 
 const MC_OPTIONS = 4;
+/** How often each gap type is asked, relative to the other types in the sentence. */
+const GAP_WEIGHT: Record<GapType, number> = { verb: 40, noun: 40, prep: 20 };
 
 /** All canonical answers of a section, grouped by gap type (used to top up distractors). */
 export function distractorPool(section: SectionData): Pool {
@@ -47,17 +49,21 @@ function mcOptions(gap: Gap, pool: Pool, rng: Rng): string[] {
   return shuffle([gap.answer, ...chosen], rng);
 }
 
+/** Picks a gap type by GAP_WEIGHT among those the sentence has, then a gap of that type. */
+function mainBlank(gaps: Gap[], rng: Rng): number {
+  const types = [...new Set(gaps.map((g) => g.type))];
+  const [type] = weightedSample(types, (t) => GAP_WEIGHT[t], 1, rng);
+  return pick(gaps.flatMap((g, i) => (g.type === type ? [i] : [])), rng);
+}
+
 export function buildExercise(phrase: PhraseData, sentenceIndex: number, mode: ModeId, pool: Pool, rng: Rng = Math.random): Exercise {
   const { tokens, gaps } = parseSentence(phrase.sentences[sentenceIndex]);
-  const indices = gaps.map((_, i) => i);
+  const main = mainBlank(gaps, rng);
   if (mode === 'mc') {
-    // Pick a gap type first so verb/noun/prep come up evenly, then a gap of that type.
-    const type = pick([...new Set(gaps.map((g) => g.type))], rng);
-    const blank = pick(indices.filter((i) => gaps[i].type === type), rng);
-    return { mode, phrase, sentenceIndex, tokens, gaps, blanks: [blank], options: mcOptions(gaps[blank], pool, rng) };
+    return { mode, phrase, sentenceIndex, tokens, gaps, blanks: [main], options: mcOptions(gaps[main], pool, rng) };
   }
-  const count = gaps.length >= 2 && rng() < 0.5 ? 2 : 1;
-  const blanks = shuffle(indices, rng).slice(0, count).sort((a, b) => a - b);
+  const others = gaps.map((_, i) => i).filter((i) => i !== main);
+  const blanks = others.length && rng() < 0.5 ? [main, pick(others, rng)].sort((a, b) => a - b) : [main];
   return { mode, phrase, sentenceIndex, tokens, gaps, blanks };
 }
 

@@ -8,8 +8,8 @@ Client-side web app for practicing German (PC + mobile, installable as a PWA, wo
 - **Nomen-Verb-Verbindungen** – 75 phrases, 375 example sentences
 
 ## Exercise modes
-- **Auswahl** – choose the right word for a gap (verb, noun or preposition)
-- **Eingabe** – type the missing word(s); on-screen ä ö ü ß buttons, accepts ae/oe/ue/ss with a hint.
+- **Auswahl** – choose the right word for a gap (verb, noun or preposition, weighted 40/40/20)
+- **Eingabe** – type the missing word (same weights), in about half the questions plus a second random one; on-screen ä ö ü ß buttons, accepts ae/oe/ue/ss with a hint.
   Correct gaps are locked in green and you can keep trying; after 3 wrong attempts you may open one gap (if several are open)
   or see the answer, which counts the question as failed
 

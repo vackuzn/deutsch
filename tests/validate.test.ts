@@ -48,6 +48,11 @@ describe('validateSection', () => {
     expect(errs).toMatch(/duplicate distractor "machte"/);
   });
 
+  it('accepts sentences without a verb gap', () => {
+    const errs = validateSection(section([{ ...good, sentences: ['Das kommt nicht [[in|prep]] [[Frage|noun]].'] }]));
+    expect(errs).toEqual([]);
+  });
+
   it('reports duplicate sentences within a phrase', () => {
     const errs = validateSection(section([{ ...good, sentences: [good.sentences[0], good.sentences[0]] }]));
     expect(errs.join()).toMatch(/duplicate sentence/);

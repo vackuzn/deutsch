@@ -62,24 +62,49 @@ describe('buildExercise – multiple choice', () => {
   });
 
   it('tops up missing distractors from the pool of the same type, never using an accepted answer', () => {
-    // p3's prep gap has no authored distractors → must come from pool (auf, zum)
+    let checked = 0;
+    // p3's noun gap has no authored distractors → must come from pool
     for (let seed = 1; seed < 50; seed++) {
       const ex = buildExercise(p3, 0, 'mc', pool, seeded(seed));
       const gap = ex.gaps[ex.blanks[0]];
-      if (gap.type !== 'prep') continue;
-      const others = ex.options!.filter((o) => o !== 'unter');
-      expect(others.every((o) => ['auf', 'zum'].includes(o))).toBe(true);
+      if (gap.type !== 'noun') continue;
+      checked++;
+      const others = ex.options!.filter((o) => o !== 'Druck');
+      expect(others.every((o) => ['Ausdruck', 'Rücksicht'].includes(o))).toBe(true);
       expect(ex.options).toHaveLength(3);
     }
+    expect(checked).toBeGreaterThan(0);
   });
 
-  it('uses every gap type across many seeds', () => {
-    const types = new Set<string>();
-    for (let seed = 1; seed < 60; seed++) {
-      const ex = buildExercise(p1, 0, 'mc', pool, seeded(seed));
-      types.add(ex.gaps[ex.blanks[0]].type);
+  const shares = (p: PhraseData) => {
+    const n = { verb: 0, noun: 0, prep: 0 };
+    const total = 2000;
+    for (let seed = 1; seed <= total; seed++) {
+      const ex = buildExercise(p, 0, 'mc', pool, seeded(seed));
+      n[ex.gaps[ex.blanks[0]].type] += 1 / total;
     }
-    expect(types).toEqual(new Set(['verb', 'noun', 'prep']));
+    return n;
+  };
+
+  it('asks for verb, noun and preposition 40/40/20', () => {
+    const n = shares(p1);
+    expect(Math.abs(n.verb - 0.4)).toBeLessThan(0.05);
+    expect(Math.abs(n.noun - 0.4)).toBeLessThan(0.05);
+    expect(Math.abs(n.prep - 0.2)).toBeLessThan(0.05);
+  });
+
+  it('keeps the proportions between the types a sentence has', () => {
+    const noNoun = shares({ ...p1, sentences: ['Das [[kommt|verb|stellt,geht,liegt]] nicht [[in|prep|zur,im]] Frage.'] });
+    expect(noNoun.noun).toBe(0);
+    expect(Math.abs(noNoun.verb - 2 / 3)).toBeLessThan(0.05);
+    const noPrep = shares({ ...p1, sentences: ['Er [[trifft|verb|macht,gibt,stellt]] eine [[Entscheidung|noun]].'] });
+    expect(noPrep.prep).toBe(0);
+    expect(Math.abs(noPrep.verb - 0.5)).toBeLessThan(0.05);
+  });
+
+  it('weights by type, not by the number of gaps of that type', () => {
+    const n = shares({ ...p1, sentences: ['Wir [[nehmen|verb|machen,geben,stellen]] [[Rücksicht|noun]] [[auf|prep]] andere [[in|prep]] Not.'] });
+    expect(Math.abs(n.prep - 0.2)).toBeLessThan(0.05);
   });
 });
 
@@ -98,6 +123,20 @@ describe('buildExercise – input', () => {
       counts.add(ex.blanks.length);
     }
     expect(counts).toEqual(new Set([1, 2]));
+  });
+
+  it('chooses a single gap 40/40/20 as well', () => {
+    const n = { verb: 0, noun: 0, prep: 0 };
+    let singles = 0;
+    for (let seed = 1; seed <= 4000; seed++) {
+      const ex = buildExercise(p1, 0, 'input', pool, seeded(seed));
+      if (ex.blanks.length !== 1) continue;
+      singles++;
+      n[ex.gaps[ex.blanks[0]].type]++;
+    }
+    expect(Math.abs(n.verb / singles - 0.4)).toBeLessThan(0.05);
+    expect(Math.abs(n.noun / singles - 0.4)).toBeLessThan(0.05);
+    expect(Math.abs(n.prep / singles - 0.2)).toBeLessThan(0.05);
   });
 });
 
