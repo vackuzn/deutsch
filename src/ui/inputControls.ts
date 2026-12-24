@@ -30,45 +30,20 @@ export function inputControls(ex: Exercise, inputs: HTMLInputElement[], onChange
   const check = h('button', { class: 'btn primary' }, 'Prüfen');
 
   const showRevealOptions = () => {
-    const option = (label: string, question: string, action: () => void) =>
-      h('button', { class: 'btn small', type: 'button', onclick: () => confirmReveal(question, action) }, label);
-    reveal.replaceChildren(
-      ...(round.canOpenGap
-        ? round.gaps.flatMap((g, i) =>
-            g.state === 'open' ? [option(`Lücke öffnen: ${gapLabel(i)}`, `${gapLabel(i)} wirklich aufdecken?`, () => round.openGap(i))] : [],
-          )
-        : []),
-      ...(round.canShowAnswer ? [option('Lösung zeigen', 'Lösung wirklich ansehen?', () => round.showAnswer())] : []),
-    );
-  };
-
-  const confirmReveal = (question: string, action: () => void) => {
-    const cancel = h(
-      'button',
-      {
-        class: 'btn small',
-        type: 'button',
-        onclick: () => {
-          showRevealOptions();
-          focusFirstOpen();
+    const option = (i: number) =>
+      h(
+        'button',
+        {
+          class: 'btn small',
+          type: 'button',
+          onclick: () => {
+            round.openGap(i);
+            update();
+          },
         },
-      },
-      'Abbrechen',
-    );
-    const yes = h(
-      'button',
-      {
-        class: 'btn small danger',
-        type: 'button',
-        onclick: () => {
-          action();
-          update();
-        },
-      },
-      'Ja, zeigen',
-    );
-    reveal.replaceChildren(h('p', {}, `${question} Die Aufgabe zählt dann als falsch.`), cancel, yes);
-    cancel.focus();
+        `${gapLabel(i)} zeigen`,
+      );
+    reveal.replaceChildren(...(round.canOpenGap ? round.gaps.flatMap((g, i) => (g.state === 'open' ? [option(i)] : [])) : []));
   };
 
   const statusText = () => {

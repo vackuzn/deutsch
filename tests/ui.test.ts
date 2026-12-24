@@ -104,7 +104,7 @@ describe('UI smoke test', () => {
       expect(inputs[1].disabled).toBe(false);
       expect(inputs[1].value).toBe('');
       expect(text(root.querySelector('.guesses'))).toContain('Eindruck');
-      expect(button(/Lösung/)).toBeUndefined();
+      expect(button(/zeigen/)).toBeUndefined();
       // The missed first try is saved at once, so leaving the round does not avoid it.
       expect(stored()).toMatchObject({ correct: 0, wrong: 0, mastery: { typed: [false] } });
       answer('', 'Ausdruck');
@@ -113,17 +113,12 @@ describe('UI smoke test', () => {
       expect(stored()).toMatchObject({ correct: 1, wrong: 0, mastery: { typed: [false] } });
     });
 
-    it('shows the answer after three wrong attempts, only once confirmed', async () => {
+    it('shows the answer with one click after three wrong attempts', async () => {
       const { root, session, inputs, answer, button, stored } = await bootInput([2]);
       for (const g of ['x', 'y', 'z']) answer(g);
-      expect(button(/Lücke öffnen/)).toBeUndefined();
-      button(/Lösung zeigen/)!.click();
+      expect(button(/Lösung/)).toBeUndefined();
       expect(root.querySelector('.feedback')).toBeNull();
-      expect(root.textContent).not.toContain('Ausdruck');
-      button(/Abbrechen/)!.click();
-      expect(button(/Ja/)).toBeUndefined();
-      button(/Lösung zeigen/)!.click();
-      button(/Ja/)!.click();
+      button(/^Nomen zeigen$/)!.click();
       expect(root.querySelector('.feedback.bad')).not.toBeNull();
       expect(inputs[0].value).toBe('Ausdruck');
       expect(inputs[0].classList.contains('revealed')).toBe(true);
@@ -134,13 +129,14 @@ describe('UI smoke test', () => {
     it('can open a single gap; the question then counts as failed once', async () => {
       const { root, session, inputs, answer, button, stored } = await bootInput([0, 2]);
       for (const g of ['x', 'y', 'z']) answer(g, g);
-      button(/Lücke öffnen.*Verb/)!.click();
-      button(/Ja/)!.click();
+      expect(button(/Lösung/)).toBeUndefined();
+      button(/^Verb zeigen$/)!.click();
       expect(inputs[0].value).toBe('brachte');
       expect(inputs[0].disabled).toBe(true);
       expect(root.querySelector('.feedback')).toBeNull();
       expect(stored()).toMatchObject({ correct: 0, wrong: 1 });
-      expect(button(/Lücke öffnen/)).toBeUndefined();
+      expect(button(/^Verb zeigen$/)).toBeUndefined();
+      expect(button(/^Nomen zeigen$/)).toBeDefined();
       answer('', 'Ausdruck');
       expect(root.querySelector('.feedback.bad')).not.toBeNull();
       expect(stored()).toMatchObject({ correct: 0, wrong: 1 });

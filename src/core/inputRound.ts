@@ -2,7 +2,7 @@ import { checkAnswer, type CheckResult } from './check';
 import type { AnswerResult } from './session';
 import type { Exercise, Gap } from './types';
 
-/** Wrong attempts needed before the answer may be revealed. */
+/** Wrong attempts needed before gaps may be revealed. */
 export const REVEAL_AFTER = 3;
 
 export interface RoundGap {
@@ -51,13 +51,8 @@ export class InputRound {
     return Math.max(0, REVEAL_AFTER - this.wrongAttempts);
   }
 
-  get canShowAnswer(): boolean {
-    return !this.done && this.attemptsLeft === 0;
-  }
-
-  /** With a single open gap, opening it would be the same as showing the answer. */
   get canOpenGap(): boolean {
-    return this.canShowAnswer && this.openCount >= 2;
+    return !this.done && this.attemptsLeft === 0;
   }
 
   /** Latest answers, or null before the first attempt. */
@@ -88,11 +83,6 @@ export class InputRound {
   openGap(index: number): void {
     if (!this.canOpenGap || this.gaps[index]?.state !== 'open') throw new Error('Gap cannot be opened');
     this.gaps[index].state = 'revealed';
-  }
-
-  showAnswer(): void {
-    if (!this.canShowAnswer) throw new Error('Answer cannot be shown yet');
-    for (const g of this.gaps) if (g.state === 'open') g.state = 'revealed';
   }
 
   result(): AnswerResult {

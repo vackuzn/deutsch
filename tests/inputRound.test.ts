@@ -63,9 +63,7 @@ describe('InputRound', () => {
   it('offers no reveal before the third wrong attempt', () => {
     const r = two();
     failTimes(r, 2);
-    expect(r.canShowAnswer).toBe(false);
     expect(r.canOpenGap).toBe(false);
-    expect(() => r.showAnswer()).toThrow();
     expect(() => r.openGap(0)).toThrow();
   });
 
@@ -77,11 +75,11 @@ describe('InputRound', () => {
     expect(r.result().ok).toBe(true);
   });
 
-  it('showing the answer ends the question as failed', () => {
+  it('opening the last open gap ends the question as failed', () => {
     const r = two();
     r.attempt(['brachte', 'x']);
     failTimes(r, 2);
-    r.showAnswer();
+    r.openGap(1);
     expect(r.done).toBe(true);
     expect(r.failed).toBe(true);
     expect(r.gaps.map((g) => g.state)).toEqual(['solved', 'revealed']);
@@ -96,22 +94,21 @@ describe('InputRound', () => {
     r.openGap(0);
     expect(r.failed).toBe(true);
     expect(r.done).toBe(false);
-    expect(r.canOpenGap).toBe(false);
-    expect(r.canShowAnswer).toBe(true);
+    expect(() => r.openGap(0)).toThrow();
     r.attempt(['', 'Ausdruck']);
     expect(r.done).toBe(true);
     expect(r.result().ok).toBe(false);
   });
 
-  it('offers opening a gap only while two or more are open', () => {
-    const single = new InputRound(exercise([2]));
-    failTimes(single, 3);
-    expect(single.canShowAnswer).toBe(true);
-    expect(single.canOpenGap).toBe(false);
+  it('allows opening gaps one after another until none is open', () => {
     const r = two();
-    r.attempt(['brachte', 'x']);
-    failTimes(r, 2);
+    failTimes(r, 3);
+    r.openGap(0);
+    expect(r.canOpenGap).toBe(true);
+    r.openGap(1);
+    expect(r.done).toBe(true);
     expect(r.canOpenGap).toBe(false);
+    expect(r.result().ok).toBe(false);
   });
 
   it('exposes the latest answers for feedback, null before the first attempt', () => {

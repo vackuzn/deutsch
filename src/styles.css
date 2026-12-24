@@ -222,12 +222,10 @@ h2 { margin: 0 0 4px; font-size: 1.1rem; }
 .gap-input.retry { border-color: var(--bad); }
 .gap-input.revealed { background: var(--bad-soft); border-color: var(--bad); font-weight: 600; }
 
-.attempt-status, .guesses p, .reveal p { margin: 0; font-size: 0.95rem; }
+.attempt-status, .guesses p { margin: 0; font-size: 0.95rem; }
 .attempt-status:empty, .guesses:empty, .reveal:empty { display: none; }
 .guesses s { color: var(--bad); }
 .reveal { display: flex; flex-wrap: wrap; gap: 8px; }
-.reveal p { flex-basis: 100%; }
-.btn.danger { border-color: var(--bad); color: var(--bad); }
 
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .option { justify-content: flex-start; font-size: 1.05rem; }
