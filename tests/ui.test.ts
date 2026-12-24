@@ -118,7 +118,7 @@ describe('UI smoke test', () => {
 
     const body = JSON.parse((fetchFn.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
     expect(body.turnstileToken).toBe('tok');
-    expect(body.payload).toMatchObject({ text: 'Der Satz klingt komisch.', sectionId: 'nvv', mode: 'mc', given: null, correct: null, appVersion: 'test' });
+    expect(body.payload).toMatchObject({ kind: 'exercise', text: 'Der Satz klingt komisch.', appVersion: 'test', exercise: { sectionId: 'nvv', mode: 'mc', given: null, correct: null } });
     expect(window.localStorage.getItem('feedback.queue.v1')).toBeNull();
   });
 
@@ -141,7 +141,37 @@ describe('UI smoke test', () => {
 
     const queued = JSON.parse(window.localStorage.getItem('feedback.queue.v1')!);
     expect(queued).toHaveLength(1);
-    expect(queued[0]).toMatchObject({ mode: 'input', correct: false, given: [...inputs].map(() => 'falsch') });
+    expect(queued[0]).toMatchObject({ kind: 'exercise', exercise: { mode: 'input', correct: false, given: [...inputs].map(() => 'falsch') } });
+  });
+
+  it('home screen offers general feedback and suggestions in any language', async () => {
+    const { root, go } = await boot();
+    const { configureFeedback } = await import('../src/ui/feedback');
+    const fetchFn = vi.fn(async () => new Response('{}', { status: 201 }));
+    configureFeedback({ url: 'https://fb.example/', appVersion: 'test', getToken: async () => 'tok', fetchFn });
+    go('#/');
+
+    const toggle = root.querySelector<HTMLButtonElement>('button.report-toggle')!;
+    expect(text(toggle)).toMatch(/Vorschl/);
+    toggle.click();
+    const form = root.querySelector<HTMLFormElement>('form.report')!;
+    expect(form.querySelector('textarea')!.placeholder).toMatch(/modus/i);
+    expect(text(form)).toMatch(/jeder Sprache/);
+    form.querySelector('textarea')!.value = 'Please add a listening mode';
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(text(root.querySelector('.report-status'))).toMatch(/Danke/));
+
+    const body = JSON.parse((fetchFn.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.payload).toMatchObject({ kind: 'general', exercise: null, text: 'Please add a listening mode' });
+  });
+
+  it('question feedback also says any language is fine', async () => {
+    const { root, go } = await boot();
+    const { configureFeedback } = await import('../src/ui/feedback');
+    configureFeedback({ url: 'https://fb.example/', appVersion: 'test', getToken: async () => 'tok' });
+    go('#/quiz/nvv/mc');
+    root.querySelector<HTMLButtonElement>('button.report-toggle')!.click();
+    expect(text(root.querySelector('form.report'))).toMatch(/jeder Sprache/);
   });
 
   it('umlaut buttons insert into the input', async () => {

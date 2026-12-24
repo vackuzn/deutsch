@@ -1,6 +1,7 @@
 import { sectionStats } from '../core/progress';
 import { SECTIONS } from '../data/sections';
 import { h, header } from './dom';
+import { feedbackPanel, generalFeedback } from './feedback';
 import { getProgress } from './store';
 
 export function homeView(): Node[] {
@@ -16,6 +17,8 @@ export function homeView(): Node[] {
   });
   return [
     header('Deutsch lernen'),
-    h('main', {}, h('p', { class: 'muted' }, 'Wähle einen Bereich zum Üben.'), ...cards, h('p', { class: 'small muted soon' }, 'Weitere Bereiche und ein Spielmodus folgen.')),
+    h('main', {}, h('p', { class: 'muted' }, 'Wähle einen Bereich zum Üben.'), ...cards, h('p', { class: 'small muted soon' }, 'Weitere Bereiche und ein Spielmodus folgen.'),
+      feedbackPanel(generalFeedback),
+    ),
   ];
 }

@@ -10,10 +10,7 @@ const URL_ = 'https://deutsch-feedback.example.workers.dev/';
 const phrase: PhraseData = { id: 'p', phrase: 'zum Ausdruck bringen', meaning: '', bookExample: '', sentences: ['Er [[brachte|verb]] es [[zum|prep]] [[Ausdruck|noun]].'] };
 const { tokens, gaps } = parseSentence(phrase.sentences[0]);
 const payload: FeedbackPayload = buildFeedback({
-  sectionId: 'nvv',
-  exercise: { mode: 'mc', phrase, sentenceIndex: 0, tokens, gaps, blanks: [0] },
-  given: ['stellte'],
-  correct: false,
+  context: { sectionId: 'nvv', exercise: { mode: 'mc', phrase, sentenceIndex: 0, tokens, gaps, blanks: [0] }, given: ['stellte'], correct: false },
   text: 'cc @someone: passt auch',
   appVersion: 'abc',
   now: new Date('2026-12-24T10:00:00Z'),

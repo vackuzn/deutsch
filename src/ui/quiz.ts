@@ -2,7 +2,7 @@ import { solutionText } from '../core/parse';
 import type { AnswerResult, QuizSession } from '../core/session';
 import type { Exercise, GapType, SectionData } from '../core/types';
 import { h, header, mount } from './dom';
-import { feedbackPanel } from './feedback';
+import { feedbackPanel, questionFeedback } from './feedback';
 import { record } from './store';
 import { summaryView } from './summary';
 
@@ -71,7 +71,7 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
     const isLast = session.index === session.total - 1;
     let given: string[] | null = null;
     let correct: boolean | null = null;
-    const report = feedbackPanel(() => ({ sectionId: section.id, exercise: ex, given, correct }));
+    const report = feedbackPanel(questionFeedback(() => ({ sectionId: section.id, exercise: ex, given, correct })));
 
     const goNext = () => {
       session.next();

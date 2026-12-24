@@ -15,9 +15,10 @@ const MAX_ANSWERS = 10;
 const QUEUE_KEY = 'feedback.queue.v1';
 const MODE_IDS: readonly ModeId[] = ['mc', 'input'];
 
-export interface FeedbackPayload {
-  v: 1;
-  text: string;
+export type FeedbackKind = 'exercise' | 'general';
+
+/** The question a piece of feedback refers to. */
+export interface ExerciseRef {
   sectionId: string;
   phraseId: string;
   phrase: string;
@@ -30,78 +31,108 @@ export interface FeedbackPayload {
   /** The user's answers, or null if feedback was given before answering. */
   given: string[] | null;
   correct: boolean | null;
-  appVersion: string;
-  createdAt: string;
 }
 
-export interface FeedbackInput {
+export interface FeedbackPayload {
+  v: 1;
+  /** 'exercise': about one question; 'general': ideas, new questions/modes, anything else. */
+  kind: FeedbackKind;
+  text: string;
+  appVersion: string;
+  createdAt: string;
+  /** Set exactly when kind is 'exercise'. */
+  exercise: ExerciseRef | null;
+}
+
+/** The question the user is looking at, as known by the quiz screen. */
+export interface FeedbackContext {
   sectionId: string;
   exercise: Exercise;
   given: string[] | null;
   correct: boolean | null;
+}
+
+export interface FeedbackInput {
+  /** null for general feedback. */
+  context: FeedbackContext | null;
   text: string;
   appVersion: string;
   now: Date;
 }
 
-export function buildFeedback(i: FeedbackInput): FeedbackPayload {
-  const ex = i.exercise;
+function exerciseRef(c: FeedbackContext): ExerciseRef {
+  const ex = c.exercise;
   return {
-    v: 1,
-    text: i.text.trim(),
-    sectionId: i.sectionId,
+    sectionId: c.sectionId,
     phraseId: ex.phrase.id,
     phrase: ex.phrase.phrase,
     sentenceIndex: ex.sentenceIndex,
     mode: ex.mode,
     sentence: solutionText(ex.tokens),
     expected: ex.blanks.map((b) => ex.gaps[b].answer),
-    given: i.given,
-    correct: i.correct,
+    given: c.given,
+    correct: c.correct,
+  };
+}
+
+export function buildFeedback(i: FeedbackInput): FeedbackPayload {
+  return {
+    v: 1,
+    kind: i.context ? 'exercise' : 'general',
+    text: i.text.trim(),
     appVersion: i.appVersion,
     createdAt: i.now.toISOString(),
+    exercise: i.context ? exerciseRef(i.context) : null,
   };
 }
 
 export type Validation = { ok: true; value: FeedbackPayload } | { ok: false; error: string };
 
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isStr = (v: unknown, max: number): v is string => typeof v === 'string' && v.length <= max;
 const isStrList = (v: unknown): v is string[] => Array.isArray(v) && v.length <= MAX_ANSWERS && v.every((s) => isStr(s, MAX_FIELD));
+
+function validateExerciseRef(o: Record<string, unknown>): ExerciseRef | string {
+  for (const k of ['sectionId', 'phraseId', 'phrase'] as const) if (!isStr(o[k], MAX_FIELD)) return `bad ${k}`;
+  if (!isStr(o.sentence, MAX_SENTENCE)) return 'bad sentence';
+  if (!Number.isInteger(o.sentenceIndex) || (o.sentenceIndex as number) < 0) return 'bad sentenceIndex';
+  if (!MODE_IDS.includes(o.mode as ModeId)) return 'bad mode';
+  if (!isStrList(o.expected)) return 'bad expected';
+  if (o.given !== null && !isStrList(o.given)) return 'bad given';
+  if (o.correct !== null && typeof o.correct !== 'boolean') return 'bad correct';
+  return {
+    sectionId: o.sectionId as string,
+    phraseId: o.phraseId as string,
+    phrase: o.phrase as string,
+    sentenceIndex: o.sentenceIndex as number,
+    mode: o.mode as ModeId,
+    sentence: o.sentence,
+    expected: o.expected,
+    given: o.given as string[] | null,
+    correct: o.correct as boolean | null,
+  };
+}
 
 /** Checks an untrusted value and returns a clean copy with only known fields. */
 export function validateFeedback(x: unknown): Validation {
   const fail = (error: string): Validation => ({ ok: false, error });
-  if (!x || typeof x !== 'object' || Array.isArray(x)) return fail('not an object');
-  const o = x as Record<string, unknown>;
-  if (o.v !== 1) return fail('unsupported version');
-  if (typeof o.text !== 'string' || !o.text.trim()) return fail('text is empty');
-  if (o.text.length > FEEDBACK_MAX_TEXT) return fail('text is too long');
-  for (const k of ['sectionId', 'phraseId', 'phrase', 'appVersion'] as const) if (!isStr(o[k], MAX_FIELD)) return fail(`bad ${k}`);
-  if (!isStr(o.sentence, MAX_SENTENCE)) return fail('bad sentence');
-  if (!Number.isInteger(o.sentenceIndex) || (o.sentenceIndex as number) < 0) return fail('bad sentenceIndex');
-  if (!MODE_IDS.includes(o.mode as ModeId)) return fail('bad mode');
-  if (!isStrList(o.expected)) return fail('bad expected');
-  if (o.given !== null && !isStrList(o.given)) return fail('bad given');
-  if (o.correct !== null && typeof o.correct !== 'boolean') return fail('bad correct');
-  if (!isStr(o.createdAt, 40) || Number.isNaN(Date.parse(o.createdAt))) return fail('bad createdAt');
-  return {
-    ok: true,
-    value: {
-      v: 1,
-      text: o.text,
-      sectionId: o.sectionId as string,
-      phraseId: o.phraseId as string,
-      phrase: o.phrase as string,
-      sentenceIndex: o.sentenceIndex as number,
-      mode: o.mode as ModeId,
-      sentence: o.sentence,
-      expected: o.expected,
-      given: o.given as string[] | null,
-      correct: o.correct as boolean | null,
-      appVersion: o.appVersion as string,
-      createdAt: o.createdAt,
-    },
-  };
+  if (!isObj(x)) return fail('not an object');
+  if (x.v !== 1) return fail('unsupported version');
+  if (x.kind !== 'exercise' && x.kind !== 'general') return fail('bad kind');
+  if (typeof x.text !== 'string' || !x.text.trim()) return fail('text is empty');
+  if (x.text.length > FEEDBACK_MAX_TEXT) return fail('text is too long');
+  if (!isStr(x.appVersion, MAX_FIELD)) return fail('bad appVersion');
+  if (!isStr(x.createdAt, 40) || Number.isNaN(Date.parse(x.createdAt))) return fail('bad createdAt');
+  let exercise: ExerciseRef | null = null;
+  if (x.kind === 'exercise') {
+    if (!isObj(x.exercise)) return fail('missing exercise');
+    const r = validateExerciseRef(x.exercise);
+    if (typeof r === 'string') return fail(r);
+    exercise = r;
+  } else if (x.exercise !== null) {
+    return fail('unexpected exercise');
+  }
+  return { ok: true, value: { v: 1, kind: x.kind, text: x.text, appVersion: x.appVersion, createdAt: x.createdAt, exercise } };
 }
 
 // ---------------------------------------------------------------- GitHub issue
@@ -112,7 +143,7 @@ const noMention = (s: string) => s.replace(/@/g, '@\u200b');
 const cell = (s: string) => noMention(s).replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
 
 export function issueTitle(p: FeedbackPayload): string {
-  const prefix = `Feedback: ${p.phrase} – `;
+  const prefix = `Feedback: ${p.exercise ? p.exercise.phrase : 'Allgemein'} – `;
   const text = p.text.replace(/\s+/g, ' ').trim();
   const room = 100 - prefix.length;
   return prefix + (text.length > room ? text.slice(0, room - 1).trimEnd() + '…' : text);
@@ -123,17 +154,18 @@ export function issueBody(p: FeedbackPayload): string {
     .split('\n')
     .map((l) => `> ${l}`)
     .join('\n');
-  const given = p.given === null ? '_noch nicht beantwortet_' : `${cell(p.given.join(', '))} (${p.correct ? 'richtig' : 'falsch'})`;
-  const rows: [string, string][] = [
-    ['Section', `\`${cell(p.sectionId)}\``],
-    ['Phrase', `${cell(p.phrase)} (\`${cell(p.phraseId)}\`)`],
-    ['Sentence', `\`sentences[${p.sentenceIndex}]\`: ${cell(p.sentence)}`],
-    ['Mode', p.mode],
-    ['Expected', cell(p.expected.join(', '))],
-    ['Given', given],
-    ['App version', `\`${cell(p.appVersion)}\``],
-    ['Created', p.createdAt],
-  ];
+  const e = p.exercise;
+  const rows: [string, string][] = e
+    ? [
+        ['Section', `\`${cell(e.sectionId)}\``],
+        ['Phrase', `${cell(e.phrase)} (\`${cell(e.phraseId)}\`)`],
+        ['Sentence', `\`sentences[${e.sentenceIndex}]\`: ${cell(e.sentence)}`],
+        ['Mode', e.mode],
+        ['Expected', cell(e.expected.join(', '))],
+        ['Given', e.given === null ? '_noch nicht beantwortet_' : `${cell(e.given.join(', '))} (${e.correct ? 'richtig' : 'falsch'})`],
+      ]
+    : [['Type', 'Allgemein (Idee, Vorschlag, neue Fragen/Modi)']];
+  rows.push(['App version', `\`${cell(p.appVersion)}\``], ['Created', p.createdAt]);
   return [quote, '', '| | |', '|---|---|', ...rows.map(([k, v]) => `| ${k} | ${v} |`)].join('\n');
 }
 

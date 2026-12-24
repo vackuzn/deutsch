@@ -1,5 +1,4 @@
-import { buildFeedback, enqueue, FEEDBACK_MAX_TEXT, flushQueue, loadQueue, sendFeedback, validateFeedback } from '../core/feedback';
-import type { Exercise } from '../core/types';
+import { buildFeedback, enqueue, FEEDBACK_MAX_TEXT, flushQueue, loadQueue, sendFeedback, validateFeedback, type FeedbackContext } from '../core/feedback';
 import { h } from './dom';
 
 export interface FeedbackConfig {
@@ -10,12 +9,27 @@ export interface FeedbackConfig {
   fetchFn?: typeof fetch;
 }
 
-export interface FeedbackContext {
-  sectionId: string;
-  exercise: Exercise;
-  given: string[] | null;
-  correct: boolean | null;
+export interface PanelOptions {
+  /** Text of the button that opens the form. */
+  label: string;
+  placeholder: string;
+  /** The current question, or null for general feedback. */
+  getContext: () => FeedbackContext | null;
 }
+
+/** Feedback on the question currently shown. */
+export const questionFeedback = (getContext: () => FeedbackContext): PanelOptions => ({
+  label: 'Feedback zu dieser Aufgabe',
+  placeholder: 'Was ist falsch oder unklar? Z. B. „Hier passt auch …“',
+  getContext,
+});
+
+/** General feedback: ideas, new questions or exercise modes, anything else. */
+export const generalFeedback: PanelOptions = {
+  label: 'Feedback & Vorschläge',
+  placeholder: 'Ideen, neue Fragen, ein neuer Übungsmodus, Fehler, Lob …',
+  getContext: () => null,
+};
 
 let config: FeedbackConfig | null = null;
 let flushing: Promise<{ sent: number; rejected: number; pending: number }> | null = null;
@@ -55,17 +69,17 @@ export function syncFeedback() {
   return flushing;
 }
 
-/** "Feedback" toggle plus an inline form; null when feedback is not configured. */
-export function feedbackPanel(getContext: () => FeedbackContext): HTMLElement | null {
+/** Toggle button plus an inline form; null when feedback is not configured. */
+export function feedbackPanel({ label, placeholder, getContext }: PanelOptions): HTMLElement | null {
   if (!config) return null;
   const wrap = h('div', { class: 'report-wrap' });
   const status = h('p', { class: 'report-status muted', 'aria-live': 'polite' });
-  const toggle = h('button', { class: 'btn ghost small report-toggle', type: 'button' }, 'Feedback zu dieser Aufgabe');
+  const toggle = h('button', { class: 'btn ghost small report-toggle', type: 'button' }, label);
 
   const textarea = h('textarea', {
     rows: 3,
     maxlength: FEEDBACK_MAX_TEXT,
-    placeholder: 'Was ist falsch oder unklar? Z. B. „Hier passt auch …“',
+    placeholder,
     'aria-label': 'Feedback',
   });
   const send = h('button', { class: 'btn primary small', type: 'submit', disabled: true }, 'Senden');
@@ -74,7 +88,11 @@ export function feedbackPanel(getContext: () => FeedbackContext): HTMLElement | 
     'form',
     { class: 'report' },
     textarea,
-    h('p', { class: 'muted report-note' }, 'Wird öffentlich als GitHub-Issue gespeichert – bitte keine persönlichen Daten.'),
+    h(
+      'p',
+      { class: 'muted report-note' },
+      'Schreib gern in jeder Sprache (Deutsch, English, …). Wird öffentlich als GitHub-Issue gespeichert – bitte keine persönlichen Daten.',
+    ),
     h('div', { class: 'report-actions' }, cancel, send),
   );
 
@@ -95,8 +113,7 @@ export function feedbackPanel(getContext: () => FeedbackContext): HTMLElement | 
     e.preventDefault();
     const c = config;
     if (!c) return;
-    const ctx = getContext();
-    const v = validateFeedback(buildFeedback({ ...ctx, text: textarea.value, appVersion: c.appVersion, now: new Date() }));
+    const v = validateFeedback(buildFeedback({ context: getContext(), text: textarea.value, appVersion: c.appVersion, now: new Date() }));
     if (!v.ok) return;
     enqueue(window.localStorage, v.value);
     send.disabled = true;

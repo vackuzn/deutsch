@@ -38,35 +38,50 @@ function exercise(): Exercise {
 
 const NOW = new Date('2026-12-24T10:00:00Z');
 
-function payload(over: Partial<FeedbackPayload> = {}): FeedbackPayload {
-  const p = buildFeedback({ sectionId: 'nvv', exercise: exercise(), given: ['stellte', 'Ausdruck'], correct: false, text: 'Hier passt auch „stellte“.', appVersion: 'abc1234', now: NOW });
-  return { ...p, ...over };
+type ExerciseRef = NonNullable<FeedbackPayload['exercise']>;
+
+function payload(over: Partial<FeedbackPayload> = {}, ex: Partial<ExerciseRef> = {}): FeedbackPayload {
+  const p = buildFeedback({ context: { sectionId: 'nvv', exercise: exercise(), given: ['stellte', 'Ausdruck'], correct: false }, text: 'Hier passt auch „stellte“.', appVersion: 'abc1234', now: NOW });
+  return { ...p, ...over, exercise: { ...p.exercise!, ...ex } };
+}
+
+function general(text = 'Bitte einen Modus mit Hörübungen!'): FeedbackPayload {
+  return buildFeedback({ context: null, text, appVersion: 'abc1234', now: NOW });
 }
 
 describe('buildFeedback', () => {
   it('captures the exercise context, the answers and the trimmed text', () => {
-    const p = buildFeedback({ sectionId: 'nvv', exercise: exercise(), given: ['stellte', 'Ausdruck'], correct: false, text: '  Hier passt auch „stellte“.\n ', appVersion: 'abc1234', now: NOW });
+    const p = buildFeedback({ context: { sectionId: 'nvv', exercise: exercise(), given: ['stellte', 'Ausdruck'], correct: false }, text: '  Hier passt auch „stellte“.\n ', appVersion: 'abc1234', now: NOW });
     expect(p).toEqual({
       v: 1,
+      kind: 'exercise',
       text: 'Hier passt auch „stellte“.',
-      sectionId: 'nvv',
-      phraseId: 'zum-ausdruck-bringen',
-      phrase: 'zum Ausdruck bringen',
-      sentenceIndex: 1,
-      mode: 'input',
-      sentence: 'Er brachte seine Sorge zum Ausdruck.',
-      expected: ['brachte', 'Ausdruck'],
-      given: ['stellte', 'Ausdruck'],
-      correct: false,
       appVersion: 'abc1234',
       createdAt: '2026-12-24T10:00:00.000Z',
+      exercise: {
+        sectionId: 'nvv',
+        phraseId: 'zum-ausdruck-bringen',
+        phrase: 'zum Ausdruck bringen',
+        sentenceIndex: 1,
+        mode: 'input',
+        sentence: 'Er brachte seine Sorge zum Ausdruck.',
+        expected: ['brachte', 'Ausdruck'],
+        given: ['stellte', 'Ausdruck'],
+        correct: false,
+      },
     });
   });
 
   it('allows feedback before the question was answered', () => {
-    const p = buildFeedback({ sectionId: 'nvv', exercise: exercise(), given: null, correct: null, text: 'Satz ist unklar', appVersion: 'dev', now: NOW });
-    expect(p.given).toBeNull();
-    expect(p.correct).toBeNull();
+    const p = buildFeedback({ context: { sectionId: 'nvv', exercise: exercise(), given: null, correct: null }, text: 'Satz ist unklar', appVersion: 'dev', now: NOW });
+    expect(p.exercise!.given).toBeNull();
+    expect(p.exercise!.correct).toBeNull();
+    expect(validateFeedback(p)).toEqual({ ok: true, value: p });
+  });
+
+  it('builds general feedback without an exercise', () => {
+    const p = general('  Mehr Übungen zu Präpositionen, bitte  ');
+    expect(p).toEqual({ v: 1, kind: 'general', text: 'Mehr Übungen zu Präpositionen, bitte', appVersion: 'abc1234', createdAt: '2026-12-24T10:00:00.000Z', exercise: null });
     expect(validateFeedback(p)).toEqual({ ok: true, value: p });
   });
 });
@@ -76,17 +91,24 @@ describe('validateFeedback', () => {
     expect(validateFeedback(payload()).ok).toBe(true);
   });
 
+  it('requires the exercise to match the kind', () => {
+    expect(validateFeedback({ ...general(), kind: 'exercise' }).ok).toBe(false);
+    expect(validateFeedback({ ...payload(), kind: 'general' }).ok).toBe(false);
+    expect(validateFeedback({ ...general(), kind: 'other' }).ok).toBe(false);
+  });
+
   it.each([
     ['not an object', 'hello'],
     ['empty text', { ...payload(), text: '   ' }],
     ['too long text', { ...payload(), text: 'a'.repeat(FEEDBACK_MAX_TEXT + 1) }],
     ['wrong version', { ...payload(), v: 2 }],
-    ['unknown mode', { ...payload(), mode: 'game' }],
-    ['negative sentence index', { ...payload(), sentenceIndex: -1 }],
-    ['non-string expected', { ...payload(), expected: [1] }],
-    ['too many answers', { ...payload(), given: Array(11).fill('a') }],
-    ['long field', { ...payload(), phraseId: 'x'.repeat(201) }],
-    ['bad correct', { ...payload(), correct: 'yes' }],
+    ['unknown mode', payload({}, { mode: 'game' as never })],
+    ['negative sentence index', payload({}, { sentenceIndex: -1 })],
+    ['non-string expected', payload({}, { expected: [1] as never })],
+    ['too many answers', payload({}, { given: Array(11).fill('a') })],
+    ['long field', payload({}, { phraseId: 'x'.repeat(201) })],
+    ['bad correct', payload({}, { correct: 'yes' as never })],
+    ['long app version', { ...general(), appVersion: 'x'.repeat(201) }],
     ['bad date', { ...payload(), createdAt: 'yesterday' }],
   ])('rejects %s', (_, value) => {
     const r = validateFeedback(value);
@@ -94,14 +116,16 @@ describe('validateFeedback', () => {
   });
 
   it('drops unknown fields', () => {
-    const r = validateFeedback({ ...payload(), extra: 'x' });
-    expect(r.ok && 'extra' in r.value).toBe(false);
+    const r = validateFeedback({ ...payload(), extra: 'x', exercise: { ...payload().exercise, extra: 'y' } });
+    expect(r.ok).toBe(true);
+    expect(r.ok && ('extra' in r.value || 'extra' in r.value.exercise!)).toBe(false);
   });
 });
 
 describe('issue formatting', () => {
   it('titles the issue with the phrase and the start of the text', () => {
     expect(issueTitle(payload())).toBe('Feedback: zum Ausdruck bringen – Hier passt auch „stellte“.');
+    expect(issueTitle(general())).toBe('Feedback: Allgemein – Bitte einen Modus mit Hörübungen!');
     const long = issueTitle(payload({ text: 'Wort '.repeat(40) }));
     expect(long.length).toBeLessThanOrEqual(100);
     expect(long.endsWith('…')).toBe(true);
@@ -121,11 +145,19 @@ describe('issue formatting', () => {
   });
 
   it('says when the question was not answered yet', () => {
-    expect(issueBody(payload({ given: null, correct: null }))).toContain('noch nicht beantwortet');
+    expect(issueBody(payload({}, { given: null, correct: null }))).toContain('noch nicht beantwortet');
+  });
+
+  it('marks general feedback and lists only app details', () => {
+    const body = issueBody(general());
+    expect(body).toContain('> Bitte einen Modus mit Hörübungen!');
+    expect(body).toContain('Allgemein');
+    expect(body).toContain('abc1234');
+    expect(body).not.toContain('Sentence');
   });
 
   it('neutralises @mentions and table breakers in user-controlled text', () => {
-    const body = issueBody(payload({ text: 'cc @someone', given: ['a|b @x', 'c'] }));
+    const body = issueBody(payload({ text: 'cc @someone' }, { given: ['a|b @x', 'c'] }));
     expect(body).not.toMatch(/@someone|@x/);
     expect(body).toContain('a\\|b');
   });

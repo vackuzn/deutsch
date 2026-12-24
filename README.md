@@ -24,7 +24,8 @@ npm run build      # static build in dist/
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## Feedback
-Every question has a "Feedback zu dieser Aufgabe" button. Feedback goes to a Cloudflare Worker (`worker/`),
+Every question has a "Feedback zu dieser Aufgabe" button, and the home screen has "Feedback & Vorschläge"
+for general ideas (new questions, new modes). Any language is welcome. Feedback goes to a Cloudflare Worker (`worker/`),
 which checks a Turnstile captcha and rate-limits by IP, then opens a GitHub issue labelled `feedback`.
 Feedback is queued in localStorage while offline and sent later.
 
