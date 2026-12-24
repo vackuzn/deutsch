@@ -1,0 +1,288 @@
+[
+  {
+    "id": "in-der-lage-sein",
+    "phrase": "in der Lage sein zu",
+    "meaning": "können / fähig sein",
+    "bookExample": "Wir sind alle in der Lage, etwas für die Gesellschaft zu tun.",
+    "sentences": [
+      "Nach der Operation [[war|verb|stand,lag,hatte]] er nicht [[in der|prep|auf der,an der,unter der]] [[Lage|noun|Lehre,Lücke]], zu laufen.",
+      "[[Bist|verb|Stehst,Liegst,Hast]] du [[in der|prep|auf der,an der,unter der]] [[Lage|noun|Lehre,Lücke]], das allein zu reparieren?",
+      "Die Firma [[ist|verb|steht,liegt,hat]] finanziell nicht [[in der|prep|auf der,an der,unter der]] [[Lage|noun|Lehre,Lücke]], neue Mitarbeiter einzustellen.",
+      "Ich [[bin|verb|stehe,liege,habe]] leider nicht [[in der|prep|auf der,an der,unter der]] Lage, Ihnen zu helfen.",
+      "Nur wenige Menschen [[sind|verb|stehen,liegen,haben]] [[in der|prep|auf der,an der,unter der]] [[Lage|noun|Lehre,Lücke]], fünf Sprachen fließend zu sprechen."
+    ]
+  },
+  {
+    "id": "auf-dem-laufenden-sein",
+    "phrase": "auf dem Laufenden sein über",
+    "meaning": "informiert sein",
+    "bookExample": "Bist du über die neuesten Entwicklungen auf dem Laufenden?",
+    "sentences": [
+      "[[Bist|verb|Stehst,Liegst,Hast]] du [[über|prep|an,für,auf]] den neuen Fahrplan [[auf dem|prep|im,am,zum]] [[Laufenden|noun|Laufen,Läufer]]?",
+      "Durch die Zeitung [[bin|verb|stehe,liege,habe]] ich immer [[auf dem|prep|im,am,zum]] [[Laufenden|noun|Laufen,Läufer]].",
+      "Als Ärztin muss man [[über|prep|an,für,auf]] neue Therapien [[auf dem|prep|im,am,zum]] Laufenden [[sein|verb|stehen,liegen,haben]].",
+      "Seit meinem Urlaub [[bin|verb|stehe,liege,habe]] ich nicht mehr [[auf dem|prep|im,am,zum]] [[Laufenden|noun|Laufen,Läufer]], was im Büro passiert.",
+      "Wer im IT-Bereich arbeitet, [[ist|verb|steht,liegt,hat]] am besten immer [[über|prep|an,für,auf]] neue Programme [[auf dem|prep|im,am,zum]] [[Laufenden|noun|Laufen,Läufer]]."
+    ]
+  },
+  {
+    "id": "auf-den-markt-bringen",
+    "phrase": "auf den Markt bringen",
+    "meaning": "etw. (zum ersten Mal) verkaufen",
+    "bookExample": "Immer mehr neue Geräte werden auf den Markt gebracht.",
+    "sentences": [
+      "Die Firma [[bringt|verb|stellt,setzt,nimmt]] im Herbst ein neues Handy [[auf den|prep|in den,an den,zum]] [[Markt|noun|Mark,Marsch]].",
+      "Jedes Jahr werden tausende neue Produkte [[auf den|prep|in den,an den,zum]] [[Markt|noun|Mark,Marsch]] [[gebracht|verb|gestellt,gesetzt,genommen]].",
+      "Das Unternehmen will das Medikament erst nächstes Jahr [[auf den|prep|in den,an den,zum]] Markt [[bringen|verb|stellen,setzen,nehmen]].",
+      "Der Hersteller [[brachte|verb|stellte,setzte,nahm]] schon 2010 ein Elektroauto [[auf den|prep|in den,an den,zum]] [[Markt|noun|Mark,Marsch]].",
+      "Wann [[bringt|verb|stellt,setzt,nimmt]] ihr eure App [[auf den|prep|in den,an den,zum]] [[Markt|noun|Mark,Marsch]]?"
+    ]
+  },
+  {
+    "id": "muehe-geben",
+    "phrase": "sich Mühe geben bei, mit",
+    "meaning": "sich bemühen",
+    "bookExample": "Er gibt sich beim Vokabellernen wirklich Mühe.",
+    "sentences": [
+      "Er [[gibt|verb|nimmt,stellt,bringt]] sich [[bei|prep|an,für,auf]] den Hausaufgaben viel [[Mühe|noun|Mühle,Sorge]].",
+      "[[Gib|verb|Nimm,Stell,Bring]] dir mehr [[Mühe|noun|Mühle,Sorge]], dann klappt es auch!",
+      "Die Kellnerin hat sich wirklich [[Mühe|noun|Mühle,Sorge]] [[gegeben|verb|genommen,gestellt,gebracht]], uns alles recht zu machen.",
+      "Wir [[geben|verb|nehmen,stellen,bringen]] uns [[mit|prep|an,für,auf]] der Organisation des Festes große [[Mühe|noun|Mühle,Sorge]].",
+      "Du musst dir [[beim|prep|am,zum,vom]] Schreiben mehr [[Mühe|noun|Mühle,Sorge]] [[geben|verb|nehmen,stellen,bringen]]."
+    ]
+  },
+  {
+    "id": "rolle-spielen",
+    "phrase": "eine Rolle spielen",
+    "meaning": "wichtig/relevant sein",
+    "bookExample": "Bei vielen Problemen von Jugendlichen spielt Langeweile eine große Rolle.",
+    "sentences": [
+      "Geld [[spielt|verb|macht,stellt,nimmt]] für mich keine große [[Rolle|noun|Regel,Stelle]].",
+      "Bei der Auswahl der Bewerber [[spielt|verb|macht,stellt,nimmt]] die Erfahrung eine wichtige [[Rolle|noun|Regel,Stelle]].",
+      "Welche [[Rolle|noun|Regel,Stelle]] hat das Wetter bei dem Unfall [[gespielt|verb|gemacht,gestellt,genommen]]?",
+      "Sport [[spielt|verb|macht,stellt,nimmt]] in seinem Leben eine zentrale [[Rolle|noun|Regel,Stelle]].",
+      "Für den Erfolg einer Firma können viele Faktoren eine [[Rolle|noun|Regel,Stelle]] [[spielen|verb|machen,stellen,nehmen]]."
+    ]
+  },
+  {
+    "id": "ruecksicht-nehmen",
+    "phrase": "Rücksicht nehmen auf",
+    "meaning": "rücksichtsvoll sein",
+    "bookExample": "Wir müssen stärker auf unsere Mitmenschen Rücksicht nehmen.",
+    "sentences": [
+      "Im Bus sollte man [[auf|prep|an,für,zu]] ältere Menschen [[Rücksicht|noun|Aussicht,Absicht]] [[nehmen|verb|machen,geben,stellen]].",
+      "Bitte [[nehmt|verb|macht,gebt,stellt]] [[Rücksicht|noun|Aussicht,Absicht]] [[auf|prep|an,für,zu]] die Nachbarn und seid leise!",
+      "Er hat nie [[auf|prep|an,für,zu]] die Gefühle anderer [[Rücksicht|noun|Aussicht,Absicht]] [[genommen|verb|gemacht,gegeben,gestellt]].",
+      "Autofahrer müssen mehr [[Rücksicht|noun|Aussicht,Absicht]] [[auf|prep|an,für,zu]] Radfahrer [[nehmen|verb|machen,geben,stellen]].",
+      "Meine Kollegin [[nimmt|verb|macht,gibt,stellt]] immer [[Rücksicht|noun|Aussicht,Absicht]] [[auf|prep|an,für,zu]] die Wünsche der anderen."
+    ]
+  },
+  {
+    "id": "ruhe-bewahren",
+    "phrase": "Ruhe bewahren",
+    "meaning": "ruhig bleiben",
+    "bookExample": "Auch in einer wichtigen Prüfung sollten Sie vor allem Ruhe bewahren.",
+    "sentences": [
+      "Bei einem Feuer ist es wichtig, [[Ruhe|noun|Rücksicht,Mühe]] zu [[bewahren|verb|machen,stellen,nehmen]].",
+      "Der Pilot [[bewahrte|verb|machte,stellte,nahm]] auch in der Notsituation die [[Ruhe|noun|Rücksicht,Mühe]].",
+      "[[Bewahren|verb|Machen,Stellen,Nehmen]] Sie bitte [[Ruhe|noun|Rücksicht,Mühe]] und verlassen Sie langsam das Gebäude!",
+      "Obwohl alle schrien, hat die Lehrerin die [[Ruhe|noun|Rücksicht,Mühe]] [[bewahrt|verb|gemacht,gestellt,genommen]].",
+      "In Konflikten [[bewahrt|verb|macht,stellt,nimmt]] mein Vater immer die [[Ruhe|noun|Rücksicht,Mühe]]."
+    ]
+  },
+  {
+    "id": "schluss-machen",
+    "phrase": "Schluss machen mit",
+    "meaning": "beenden",
+    "bookExample": "Mit der Wasserverschwendung müssen wir endlich Schluss machen.",
+    "sentences": [
+      "Ich [[mache|verb|nehme,stelle,gebe]] jetzt [[Schluss|noun|Schuss,Schloss]] [[mit|prep|an,von,für]] dem Rauchen.",
+      "Sie hat gestern [[mit|prep|an,von,für]] ihrem Freund [[Schluss|noun|Schuss,Schloss]] [[gemacht|verb|genommen,gestellt,gegeben]].",
+      "Für heute [[machen|verb|nehmen,stellen,geben]] wir [[Schluss|noun|Schuss,Schloss]], morgen geht es weiter.",
+      "Wir müssen endlich [[mit|prep|an,von,für]] der Verschwendung von Lebensmitteln [[Schluss|noun|Schuss,Schloss]] [[machen|verb|nehmen,stellen,geben]].",
+      "Die Regierung will [[mit|prep|an,von,für]] den Subventionen für Kohle [[Schluss|noun|Schuss,Schloss]] [[machen|verb|nehmen,stellen,geben]]."
+    ]
+  },
+  {
+    "id": "in-schutz-nehmen",
+    "phrase": "in Schutz nehmen vor",
+    "meaning": "(be)schützen, verteidigen",
+    "bookExample": "Das war nicht in Ordnung, aber du nimmst ihn wieder vor mir in Schutz!",
+    "sentences": [
+      "Die Mutter [[nimmt|verb|stellt,bringt,setzt]] ihren Sohn immer [[in|prep|zum,im,auf]] [[Schutz|noun|Schuss,Schmutz]], auch wenn er Unsinn macht.",
+      "Der Trainer hat den jungen Spieler [[vor|prep|von,für,an]] der Kritik der Presse [[in|prep|zum,im,auf]] [[Schutz|noun|Schuss,Schmutz]] [[genommen|verb|gestellt,gebracht,gesetzt]].",
+      "Warum [[nimmst|verb|stellst,bringst,setzt]] du ihn [[in|prep|zum,im,auf]] Schutz? Er hat doch gelogen!",
+      "Ich muss meine Kollegin [[vor|prep|von,für,an]] diesen falschen Vorwürfen [[in|prep|zum,im,auf]] [[Schutz|noun|Schuss,Schmutz]] [[nehmen|verb|stellen,bringen,setzen]].",
+      "Die Lehrerin [[nahm|verb|stellte,brachte,setzte]] die Schülerin [[vor|prep|von,für,an]] den anderen Kindern [[in|prep|zum,im,auf]] [[Schutz|noun|Schuss,Schmutz]]."
+    ]
+  },
+  {
+    "id": "sorgen-machen",
+    "phrase": "sich Sorgen machen um",
+    "meaning": "sich sorgen",
+    "bookExample": "Ich mache mir große Sorgen um meinen Freund.",
+    "sentences": [
+      "Ich [[mache|verb|gebe,nehme,stelle]] mir große [[Sorgen|noun|Sorten,Socken]] [[um|prep|an,für,auf]] meine Großmutter.",
+      "[[Mach|verb|Gib,Nimm,Stell]] dir keine [[Sorgen|noun|Sorten,Socken]], ich komme gut nach Hause.",
+      "Die Eltern haben sich [[um|prep|an,für,auf]] ihren Sohn große [[Sorgen|noun|Sorten,Socken]] [[gemacht|verb|gegeben,genommen,gestellt]].",
+      "Viele Menschen [[machen|verb|geben,nehmen,stellen]] sich [[Sorgen|noun|Sorten,Socken]] [[um|prep|an,für,auf]] ihren Arbeitsplatz.",
+      "Du musst dir [[um|prep|an,für,auf]] mich keine Sorgen [[machen|verb|geben,nehmen,stellen]]."
+    ]
+  },
+  {
+    "id": "aufs-spiel-setzen",
+    "phrase": "etw. aufs Spiel setzen",
+    "meaning": "riskieren",
+    "bookExample": "Wir dürfen unsere Zukunft nicht aufs Spiel setzen.",
+    "sentences": [
+      "Mit seinem Verhalten [[setzt|verb|stellt,legt,bringt]] er seine Karriere [[aufs|prep|ins,ans,zum]] [[Spiel|noun|Ziel,Spaß]].",
+      "Wir dürfen unsere Gesundheit nicht [[aufs|prep|ins,ans,zum]] [[Spiel|noun|Ziel,Spaß]] [[setzen|verb|stellen,legen,bringen]].",
+      "Der Feuerwehrmann hat sein Leben [[aufs|prep|ins,ans,zum]] Spiel [[gesetzt|verb|gestellt,gelegt,gebracht]], um das Kind zu retten.",
+      "Wer betrunken Auto fährt, [[setzt|verb|stellt,legt,bringt]] das Leben anderer [[aufs|prep|ins,ans,zum]] [[Spiel|noun|Ziel,Spaß]].",
+      "Die Bank [[setzte|verb|stellte,legte,brachte]] mit riskanten Geschäften das Geld ihrer Kunden [[aufs|prep|ins,ans,zum]] [[Spiel|noun|Ziel,Spaß]]."
+    ]
+  },
+  {
+    "id": "zur-sprache-bringen",
+    "phrase": "zur Sprache bringen",
+    "meaning": "ansprechen",
+    "bookExample": "Dieses Thema sollte häufiger zur Sprache gebracht werden.",
+    "sentences": [
+      "Ich werde das Problem bei der nächsten Sitzung [[zur|prep|zum,in die,auf die]] [[Sprache|noun|Rede,Probe]] [[bringen|verb|stellen,nehmen,setzen]].",
+      "Hat jemand das Thema Gehalt [[zur|prep|zum,in die,auf die]] [[Sprache|noun|Rede,Probe]] [[gebracht|verb|gestellt,genommen,gesetzt]]?",
+      "Die Journalistin [[brachte|verb|stellte,nahm,setzte]] die Missstände in der Pflege [[zur|prep|zum,in die,auf die]] [[Sprache|noun|Rede,Probe]].",
+      "In der Schule sollte das Thema Mobbing öfter [[zur|prep|zum,in die,auf die]] Sprache [[gebracht|verb|gestellt,genommen,gesetzt]] werden.",
+      "Warum [[bringst|verb|stellst,nimmst,setzt]] du das erst jetzt [[zur|prep|zum,in die,auf die]] [[Sprache|noun|Rede,Probe]]?"
+    ]
+  },
+  {
+    "id": "auf-dem-standpunkt-stehen",
+    "phrase": "auf dem Standpunkt stehen",
+    "meaning": "meinen",
+    "bookExample": "Ich stehe auf dem Standpunkt, dass Jugendliche mehr Unterstützung brauchen.",
+    "sentences": [
+      "Ich [[stehe|verb|liege,sitze,gehe]] [[auf dem|prep|im,am,zum]] [[Standpunkt|noun|Stand,Zeitpunkt]], dass jeder eine zweite Chance verdient.",
+      "Die Partei [[steht|verb|liegt,sitzt,geht]] [[auf dem|prep|im,am,zum]] [[Standpunkt|noun|Stand,Zeitpunkt]], dass die Steuern sinken müssen.",
+      "Mein Vater [[stand|verb|lag,saß,ging]] immer [[auf dem|prep|im,am,zum]] [[Standpunkt|noun|Stand,Zeitpunkt]], dass man hart arbeiten muss.",
+      "Auf welchem [[Standpunkt|noun|Stand,Zeitpunkt]] [[stehen|verb|liegen,sitzen,gehen]] Sie in dieser Frage?",
+      "Viele Experten [[stehen|verb|liegen,sitzen,gehen]] [[auf dem|prep|im,am,zum]] Standpunkt, dass mehr Bewegung gegen Stress hilft."
+    ]
+  },
+  {
+    "id": "stellung-nehmen",
+    "phrase": "Stellung nehmen zu",
+    "meaning": "seine Meinung äußern",
+    "bookExample": "Ich möchte dazu kurz Stellung nehmen.",
+    "sentences": [
+      "Der Minister wollte [[zu|prep|auf,für,an]] den Vorwürfen keine [[Stellung|noun|Stelle,Vorstellung]] [[nehmen|verb|machen,geben,stellen]].",
+      "Bitte [[nehmen|verb|machen,geben,stellen]] Sie kurz [[Stellung|noun|Stelle,Vorstellung]] [[zu|prep|auf,für,an]] diesem Vorschlag.",
+      "Die Firma hat noch nicht [[zu|prep|auf,für,an]] dem Unfall [[Stellung|noun|Stelle,Vorstellung]] [[genommen|verb|gemacht,gegeben,gestellt]].",
+      "In der Prüfung muss man [[zu|prep|auf,für,an]] einem Thema schriftlich Stellung [[nehmen|verb|machen,geben,stellen]].",
+      "Die Bürgermeisterin [[nahm|verb|machte,gab,stellte]] in der Zeitung [[Stellung|noun|Stelle,Vorstellung]] [[zu|prep|auf,für,an]] den Plänen für den Flughafen."
+    ]
+  },
+  {
+    "id": "verabredung-treffen",
+    "phrase": "eine Verabredung treffen zu/mit",
+    "meaning": "etw. vereinbaren",
+    "bookExample": "Welche internen Verabredungen zum Vertrag wurden denn mit Ihnen getroffen?",
+    "sentences": [
+      "Ich habe [[mit|prep|an,bei,für]] meiner Freundin eine [[Verabredung|noun|Verabschiedung,Veranstaltung]] [[getroffen|verb|gestellt,genommen,geführt]].",
+      "Wir [[trafen|verb|stellten,nahmen,führten]] die [[Verabredung|noun|Verabschiedung,Veranstaltung]], uns jeden Montag zum Lernen zu sehen.",
+      "Die beiden Firmen haben eine [[Verabredung|noun|Verabschiedung,Veranstaltung]] über die Zusammenarbeit [[getroffen|verb|gestellt,genommen,geführt]].",
+      "Hast du schon eine [[Verabredung|noun|Verabschiedung,Veranstaltung]] [[mit|prep|an,bei,für]] dem Vermieter [[getroffen|verb|gestellt,genommen,geführt]]?",
+      "Lass uns eine feste [[Verabredung|noun|Verabschiedung,Veranstaltung]] [[treffen|verb|stellen,nehmen,führen]], damit wir uns nicht wieder verpassen."
+    ]
+  },
+  {
+    "id": "verantwortung-tragen",
+    "phrase": "Verantwortung tragen für",
+    "meaning": "verantwortlich sein",
+    "bookExample": "Die Gesellschaft trägt die Verantwortung für die Jugendlichen.",
+    "sentences": [
+      "Die Eltern [[tragen|verb|halten,stellen,machen]] die [[Verantwortung|noun|Verabredung,Verwaltung]] [[für|prep|an,auf,über]] ihre Kinder.",
+      "Wer [[trägt|verb|hält,stellt,macht]] die [[Verantwortung|noun|Verabredung,Verwaltung]] [[für|prep|an,auf,über]] diesen Fehler?",
+      "Als Teamleiterin [[trägt|verb|hält,stellt,macht]] sie [[Verantwortung|noun|Verabredung,Verwaltung]] [[für|prep|an,auf,über]] zehn Mitarbeiter.",
+      "Der Kapitän hat die [[Verantwortung|noun|Verabredung,Verwaltung]] [[für|prep|an,auf,über]] das Schiff [[getragen|verb|gehalten,gestellt,gemacht]].",
+      "Jeder von uns muss [[Verantwortung|noun|Verabredung,Verwaltung]] [[für|prep|an,auf,über]] die Umwelt [[tragen|verb|halten,stellen,machen]]."
+    ]
+  },
+  {
+    "id": "in-verlegenheit-bringen",
+    "phrase": "jmd. in Verlegenheit bringen",
+    "meaning": "verlegen machen",
+    "bookExample": "Mit seinen Fragen hat er mich in Verlegenheit gebracht.",
+    "sentences": [
+      "Mit seiner Frage [[brachte|verb|stellte,setzte,nahm]] er die Lehrerin [[in|prep|zur,unter,im]] [[Verlegenheit|noun|Gelegenheit,Verlängerung]].",
+      "Bitte [[bring|verb|stell,setz,nimm]] mich nicht [[in|prep|zur,unter,im]] [[Verlegenheit|noun|Gelegenheit,Verlängerung]], indem du von meinem Unfall erzählst!",
+      "Das Kompliment hat ihn ziemlich [[in|prep|zur,unter,im]] [[Verlegenheit|noun|Gelegenheit,Verlängerung]] [[gebracht|verb|gestellt,gesetzt,genommen]].",
+      "Die Journalisten wollten den Politiker mit kritischen Fragen [[in|prep|zur,unter,im]] Verlegenheit [[bringen|verb|stellen,setzen,nehmen]].",
+      "Kinder [[bringen|verb|stellen,setzen,nehmen]] ihre Eltern manchmal mit ehrlichen Kommentaren [[in|prep|zur,unter,im]] [[Verlegenheit|noun|Gelegenheit,Verlängerung]]."
+    ]
+  },
+  {
+    "id": "zur-verfuegung-stehen",
+    "phrase": "zur Verfügung stehen für",
+    "meaning": "vorhanden sein, für jmd. da sein",
+    "bookExample": "Für das Projekt steht nicht genug Geld zur Verfügung.",
+    "sentences": [
+      "Für Fragen [[stehe|verb|liege,gehe,habe]] ich Ihnen gern [[zur|prep|zum,in,im]] [[Verfügung|noun|Vergütung,Verfolgung]].",
+      "Im Hotel [[steht|verb|liegt,geht,hat]] den Gästen ein Fitnessraum [[zur|prep|zum,in,im]] [[Verfügung|noun|Vergütung,Verfolgung]].",
+      "Für das Projekt [[stehen|verb|liegen,gehen,haben]] uns nur drei Monate [[zur|prep|zum,in,im]] [[Verfügung|noun|Vergütung,Verfolgung]].",
+      "Leider [[stand|verb|lag,ging,hatte]] für die Reparatur nicht genug Geld [[zur|prep|zum,in,im]] Verfügung.",
+      "Die Bibliothek hat den Studierenden jederzeit [[zur|prep|zum,in,im]] [[Verfügung|noun|Vergütung,Verfolgung]] [[gestanden|verb|gelegen,gegangen,gehabt]]."
+    ]
+  },
+  {
+    "id": "verstaendnis-aufbringen",
+    "phrase": "Verständnis aufbringen für",
+    "meaning": "verstehen",
+    "bookExample": "Ich kann für dieses Problem kein Verständnis aufbringen.",
+    "sentences": [
+      "Ich kann [[für|prep|an,auf,über]] sein Verhalten kein [[Verständnis|noun|Verhältnis,Verständigung]] [[aufbringen|verb|aufnehmen,aufgeben,aufstellen]].",
+      "Die Nachbarn [[brachten|verb|nahmen,gaben,stellten]] viel [[Verständnis|noun|Verhältnis,Verständigung]] [[für|prep|an,auf,über]] den Lärm der Baustelle auf.",
+      "Für Unpünktlichkeit hat mein Chef noch nie [[Verständnis|noun|Verhältnis,Verständigung]] [[aufgebracht|verb|aufgenommen,aufgegeben,aufgestellt]].",
+      "Man muss [[für|prep|an,auf,über]] die Probleme der anderen [[Verständnis|noun|Verhältnis,Verständigung]] [[aufbringen|verb|aufnehmen,aufgeben,aufstellen]].",
+      "Kannst du nicht ein bisschen [[Verständnis|noun|Verhältnis,Verständigung]] [[für|prep|an,auf,über]] meine Situation [[aufbringen|verb|aufnehmen,aufgeben,aufstellen]]?"
+    ]
+  },
+  {
+    "id": "aus-dem-weg-gehen",
+    "phrase": "aus dem Weg gehen",
+    "meaning": "jmd. meiden, jmd. ausweichen",
+    "bookExample": "Seit dem Streit gehen sie sich aus dem Weg.",
+    "sentences": [
+      "Seit dem Streit [[gehen|verb|stehen,kommen,bringen]] sich die beiden Kollegen [[aus dem|prep|vom,im,auf dem]] [[Weg|noun|Wert,Wagen]].",
+      "Warum [[gehst|verb|stehst,kommst,bringst]] du mir [[aus dem|prep|vom,im,auf dem]] [[Weg|noun|Wert,Wagen]]?",
+      "Er [[geht|verb|steht,kommt,bringt]] jedem Konflikt [[aus dem|prep|vom,im,auf dem]] [[Weg|noun|Wert,Wagen]].",
+      "Ich bin ihr die ganze Woche [[aus dem|prep|vom,im,auf dem]] Weg [[gegangen|verb|gestanden,gekommen,gebracht]].",
+      "Man kann nicht allen Problemen [[aus dem|prep|vom,im,auf dem]] [[Weg|noun|Wert,Wagen]] [[gehen|verb|stehen,kommen,bringen]]."
+    ]
+  },
+  {
+    "id": "zweifel-haben",
+    "phrase": "Zweifel haben an",
+    "meaning": "bezweifeln",
+    "bookExample": "Experten haben Zweifel an der Wirksamkeit dieses Medikaments.",
+    "sentences": [
+      "Die Experten [[haben|verb|machen,nehmen,stellen]] [[Zweifel|noun|Zwiebel,Zweig]] [[an|prep|auf,für,mit]] den Ergebnissen der Studie.",
+      "Ich [[habe|verb|mache,nehme,stelle]] keine [[Zweifel|noun|Zwiebel,Zweig]] [[an|prep|auf,für,mit]] seiner Ehrlichkeit.",
+      "[[Hast|verb|Machst,Nimmst,Stellst]] du [[Zweifel|noun|Zwiebel,Zweig]] [[an|prep|auf,für,mit]] meiner Geschichte?",
+      "Anfangs [[hatte|verb|machte,nahm,stellte]] sie große [[Zweifel|noun|Zwiebel,Zweig]] [[an|prep|auf,für,mit]] dem Plan, aber jetzt ist sie überzeugt.",
+      "Niemand [[hat|verb|macht,nimmt,stellt]] [[Zweifel|noun|Zwiebel,Zweig]] [[an|prep|auf,für,mit]] ihrem Talent."
+    ]
+  },
+  {
+    "id": "ausser-zweifel-stehen",
+    "phrase": "außer Zweifel stehen",
+    "meaning": "nicht bezweifelt werden",
+    "bookExample": "Es steht außer Zweifel, dass viele Jugendliche zu viel Zeit am Computer verbringen.",
+    "sentences": [
+      "Es [[steht|verb|liegt,kommt,geht]] [[außer|prep|aus,unter,vor]] [[Zweifel|noun|Zwiebel,Zweig]], dass Bewegung gesund ist.",
+      "Seine Schuld [[steht|verb|liegt,kommt,geht]] inzwischen [[außer|prep|aus,unter,vor]] [[Zweifel|noun|Zwiebel,Zweig]].",
+      "Für die Forscher [[stand|verb|lag,kam,ging]] [[außer|prep|aus,unter,vor]] Zweifel, dass das Medikament wirkt.",
+      "Dass sie die richtige Person für den Job ist, [[steht|verb|liegt,kommt,geht]] [[außer|prep|aus,unter,vor]] [[Zweifel|noun|Zwiebel,Zweig]].",
+      "Die Echtheit des Gemäldes hat lange [[außer|prep|aus,unter,vor]] [[Zweifel|noun|Zwiebel,Zweig]] [[gestanden|verb|gelegen,gekommen,gegangen]]."
+    ]
+  }
+]

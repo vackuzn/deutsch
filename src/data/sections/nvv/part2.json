@@ -1,0 +1,353 @@
+[
+  {
+    "id": "zur-diskussion-stehen",
+    "phrase": "zur Diskussion stehen",
+    "meaning": "diskutiert werden",
+    "bookExample": "Verschiedene Lösungen stehen zur Diskussion.",
+    "sentences": [
+      "Heute Abend [[steht|verb|liegt,geht,nimmt]] das neue Parkkonzept [[zur|prep|zum,in,auf]] [[Diskussion|noun|Folge,Kenntnis]].",
+      "Ob die Schule geschlossen wird, [[steht|verb|liegt,geht,nimmt]] noch [[zur|prep|zum,in,auf]] [[Diskussion|noun|Folge,Kenntnis]].",
+      "Im Parlament [[standen|verb|lagen,gingen,nahmen]] gestern mehrere Reformen [[zur|prep|zum,in,auf]] [[Diskussion|noun|Folge,Kenntnis]].",
+      "Eine Erhöhung der Gebühren [[steht|verb|liegt,geht,nimmt]] derzeit nicht [[zur|prep|zum,in,auf]] Diskussion.",
+      "Welche Themen [[stehen|verb|liegen,gehen,nehmen]] bei der nächsten Sitzung [[zur|prep|zum,in,auf]] [[Diskussion|noun|Folge,Kenntnis]]?"
+    ]
+  },
+  {
+    "id": "unter-druck-stehen",
+    "phrase": "unter Druck stehen",
+    "meaning": "gestresst sein",
+    "bookExample": "Jugendliche stehen heute enorm unter Druck.",
+    "sentences": [
+      "Vor den Prüfungen [[stehen|verb|liegen,gehen,haben]] viele Schüler stark [[unter|prep|im,in,auf]] [[Druck|noun|Beweis,Acht]].",
+      "Seit der Fusion [[steht|verb|liegt,geht,hat]] die Abteilung enorm [[unter|prep|im,in,auf]] [[Druck|noun|Beweis,Acht]].",
+      "Ich [[stand|verb|lag,ging,hatte]] die ganze Woche [[unter|prep|im,in,auf]] [[Druck|noun|Beweis,Acht]], weil das Projekt fertig werden musste.",
+      "Wer ständig [[unter|prep|im,in,auf]] Druck [[steht|verb|liegt,geht,hat]], wird leichter krank.",
+      "Die Regierung [[steht|verb|liegt,geht,hat]] nach dem Skandal massiv [[unter|prep|im,in,auf]] [[Druck|noun|Beweis,Acht]]."
+    ]
+  },
+  {
+    "id": "eindruck-machen",
+    "phrase": "Eindruck machen auf",
+    "meaning": "beeindrucken",
+    "bookExample": "Das Engagement vieler Leute macht auf mich großen Eindruck.",
+    "sentences": [
+      "Der Bewerber hat [[auf|prep|an,für,über]] die Jury einen guten [[Eindruck|noun|Ausdruck,Abdruck]] [[gemacht|verb|gegeben,genommen,gestellt]].",
+      "Seine Rede [[machte|verb|gab,nahm,stellte]] großen [[Eindruck|noun|Ausdruck,Abdruck]] [[auf|prep|an,für,über]] das Publikum.",
+      "Mit diesem Auto kannst du [[auf|prep|an,für,über]] niemanden [[Eindruck|noun|Ausdruck,Abdruck]] [[machen|verb|geben,nehmen,stellen]].",
+      "Die alte Kathedrale [[macht|verb|gibt,nimmt,stellt]] [[auf|prep|an,für,über]] alle Touristen [[Eindruck|noun|Ausdruck,Abdruck]].",
+      "Sie wollte beim ersten Treffen einen guten [[Eindruck|noun|Ausdruck,Abdruck]] [[machen|verb|geben,nehmen,stellen]]."
+    ]
+  },
+  {
+    "id": "einfluss-nehmen",
+    "phrase": "Einfluss nehmen auf",
+    "meaning": "beeinflussen",
+    "bookExample": "Ich möchte auf diese Entscheidung keinen Einfluss nehmen.",
+    "sentences": [
+      "Eltern [[nehmen|verb|machen,stellen,bringen]] großen [[Einfluss|noun|Eindruck,Einwand]] [[auf|prep|an,für,mit]] die Entwicklung ihrer Kinder.",
+      "Die Lobby versucht, [[auf|prep|an,für,mit]] die Gesetze [[Einfluss|noun|Eindruck,Einwand]] zu [[nehmen|verb|machen,stellen,bringen]].",
+      "Der Trainer hat direkt [[auf|prep|an,für,mit]] das Spiel [[Einfluss|noun|Eindruck,Einwand]] [[genommen|verb|gemacht,gestellt,gebracht]].",
+      "Als Lehrerin will ich keinen [[Einfluss|noun|Eindruck,Einwand]] [[auf|prep|an,für,mit]] die politische Meinung meiner Schüler [[nehmen|verb|machen,stellen,bringen]].",
+      "Das Wetter [[nimmt|verb|macht,stellt,bringt]] oft [[Einfluss|noun|Eindruck,Einwand]] [[auf|prep|an,für,mit]] unsere Stimmung."
+    ]
+  },
+  {
+    "id": "zu-ende-bringen",
+    "phrase": "zu Ende bringen",
+    "meaning": "beenden/abschließen",
+    "bookExample": "Wir müssen die wichtigen Forschungsvorhaben zu Ende bringen.",
+    "sentences": [
+      "Ich möchte mein Studium unbedingt [[zu|prep|am,im,ins]] [[Ende|noun|Anfang,Schluss]] [[bringen|verb|stellen,setzen,nehmen]].",
+      "Die Firma [[brachte|verb|stellte,setzte,nahm]] das Projekt trotz Problemen [[zu|prep|am,im,ins]] [[Ende|noun|Anfang,Schluss]].",
+      "Lass mich bitte erst meinen Satz [[zu|prep|am,im,ins]] Ende [[bringen|verb|stellen,setzen,nehmen]]!",
+      "Hast du deine Bachelorarbeit schon [[zu|prep|am,im,ins]] [[Ende|noun|Anfang,Schluss]] [[gebracht|verb|gestellt,gesetzt,genommen]]?",
+      "Wir [[bringen|verb|stellen,setzen,nehmen]] die Renovierung noch vor Weihnachten [[zu|prep|am,im,ins]] [[Ende|noun|Anfang,Schluss]]."
+    ]
+  },
+  {
+    "id": "entschluss-fassen",
+    "phrase": "einen Entschluss fassen",
+    "meaning": "beschließen, sich entschließen",
+    "bookExample": "Einige Länder haben endlich den Entschluss gefasst, das Trinkwasser besser zu schützen.",
+    "sentences": [
+      "Nach langem Überlegen [[fasste|verb|nahm,stellte,machte]] sie den [[Entschluss|noun|Abschluss,Anschluss]], ihren Job zu kündigen.",
+      "Wir haben den [[Entschluss|noun|Abschluss,Anschluss]] [[gefasst|verb|genommen,gestellt,gemacht]], ein Haus zu kaufen.",
+      "Hast du schon einen [[Entschluss|noun|Abschluss,Anschluss]] [[gefasst|verb|genommen,gestellt,gemacht]]?",
+      "Endlich [[fassten|verb|nahmen,stellten,machten]] die Politiker den [[Entschluss|noun|Abschluss,Anschluss]], mehr in Bildung zu investieren.",
+      "Es ist nicht leicht, so einen wichtigen [[Entschluss|noun|Abschluss,Anschluss]] zu [[fassen|verb|nehmen,stellen,machen]]."
+    ]
+  },
+  {
+    "id": "entscheidung-treffen",
+    "phrase": "eine Entscheidung treffen",
+    "meaning": "etw. entscheiden",
+    "bookExample": "Haben Sie wegen der neuen Stelle schon eine Entscheidung getroffen?",
+    "sentences": [
+      "Wir müssen bis Freitag eine [[Entscheidung|noun|Entschuldigung,Entdeckung]] [[treffen|verb|machen,nehmen,stellen]].",
+      "Der Vorstand [[traf|verb|machte,nahm,stellte]] gestern eine wichtige [[Entscheidung|noun|Entschuldigung,Entdeckung]].",
+      "Hast du schon eine [[Entscheidung|noun|Entschuldigung,Entdeckung]] [[getroffen|verb|gemacht,genommen,gestellt]], welches Studium du beginnst?",
+      "Ich [[treffe|verb|mache,nehme,stelle]] keine [[Entscheidung|noun|Entschuldigung,Entdeckung]], bevor ich alle Fakten kenne.",
+      "In schwierigen Situationen fällt es ihm schwer, eine [[Entscheidung|noun|Entschuldigung,Entdeckung]] zu [[treffen|verb|machen,nehmen,stellen]]."
+    ]
+  },
+  {
+    "id": "in-erfuellung-gehen",
+    "phrase": "in Erfüllung gehen",
+    "meaning": "sich erfüllen",
+    "bookExample": "Mein größter Wunsch ist in Erfüllung gegangen.",
+    "sentences": [
+      "Ihr Traum vom eigenen Café ist endlich [[in|prep|zur,im,ins]] [[Erfüllung|noun|Erfahrung,Erinnerung]] [[gegangen|verb|gekommen,gestanden,gebracht]].",
+      "Hoffentlich [[geht|verb|kommt,steht,bringt]] dein Wunsch bald [[in|prep|zur,im,ins]] [[Erfüllung|noun|Erfahrung,Erinnerung]].",
+      "Nicht alle Wünsche [[gehen|verb|kommen,stehen,bringen]] [[in|prep|zur,im,ins]] Erfüllung.",
+      "Die Prophezeiung der alten Frau [[ging|verb|kam,stand,brachte]] tatsächlich [[in|prep|zur,im,ins]] [[Erfüllung|noun|Erfahrung,Erinnerung]].",
+      "Mit der Reise nach Japan [[geht|verb|kommt,steht,bringt]] für mich ein Kindheitstraum [[in|prep|zur,im,ins]] [[Erfüllung|noun|Erfahrung,Erinnerung]]."
+    ]
+  },
+  {
+    "id": "erlaubnis-erteilen",
+    "phrase": "die Erlaubnis erteilen zu",
+    "meaning": "erlauben",
+    "bookExample": "Der Chef erteilte den Mitarbeitern die Erlaubnis, in den Pausen im Internet zu surfen.",
+    "sentences": [
+      "Die Behörde hat uns die [[Erlaubnis|noun|Erkenntnis,Ergebnis]] [[erteilt|verb|gestellt,geleistet,getroffen]], das Fest im Park zu feiern.",
+      "Der Lehrer [[erteilte|verb|stellte,leistete,traf]] den Schülern die [[Erlaubnis|noun|Erkenntnis,Ergebnis]], früher zu gehen.",
+      "Wer hat Ihnen die [[Erlaubnis|noun|Erkenntnis,Ergebnis]] [[erteilt|verb|gestellt,geleistet,getroffen]], hier zu parken?",
+      "Die Stadt [[erteilt|verb|stellt,leistet,trifft]] keine [[Erlaubnis|noun|Erkenntnis,Ergebnis]] für neue Hochhäuser.",
+      "Ohne die Zustimmung der Eltern dürfen wir keine [[Erlaubnis|noun|Erkenntnis,Ergebnis]] [[erteilen|verb|stellen,leisten,treffen]]."
+    ]
+  },
+  {
+    "id": "fehler-begehen",
+    "phrase": "einen Fehler begehen",
+    "meaning": "etw. Falsches tun",
+    "bookExample": "Ich beging einen Fehler, als ich meine Kinder unbeaufsichtigt ins Internet ließ.",
+    "sentences": [
+      "Ich [[beging|verb|ergriff,traf,stellte]] einen großen [[Fehler|noun|Fall,Verlust]], als ich das Angebot ablehnte.",
+      "Jeder Mensch [[begeht|verb|ergreift,trifft,stellt]] einmal einen [[Fehler|noun|Fall,Verlust]].",
+      "Die Polizei hat bei den Ermittlungen schwere [[Fehler|noun|Fälle,Verluste]] [[begangen|verb|ergriffen,getroffen,gestellt]].",
+      "Um keinen [[Fehler|noun|Fall,Verlust]] zu [[begehen|verb|ergreifen,treffen,stellen]], liest er den Vertrag dreimal.",
+      "Wer einen [[Fehler|noun|Fall,Verlust]] [[begangen|verb|ergriffen,getroffen,gestellt]] hat, sollte dazu stehen."
+    ]
+  },
+  {
+    "id": "flucht-ergreifen",
+    "phrase": "die Flucht ergreifen vor",
+    "meaning": "fliehen",
+    "bookExample": "Der Dieb ergriff, so schnell er konnte, die Flucht.",
+    "sentences": [
+      "Als die Polizei kam, [[ergriffen|verb|nahmen,fassten,machten]] die Diebe die [[Flucht|noun|Furcht,Frucht]].",
+      "Viele Menschen [[ergreifen|verb|nehmen,fassen,machen]] [[vor|prep|an,für,über]] dem Krieg die [[Flucht|noun|Furcht,Frucht]].",
+      "Die Katze [[ergriff|verb|nahm,fasste,machte]] [[vor|prep|an,für,über]] dem großen Hund sofort die [[Flucht|noun|Furcht,Frucht]].",
+      "Die Bewohner mussten [[vor|prep|an,für,über]] dem Feuer die Flucht [[ergreifen|verb|nehmen,fassen,machen]].",
+      "Der Täter hat nach dem Überfall mit einem Motorrad die [[Flucht|noun|Furcht,Frucht]] [[ergriffen|verb|genommen,gefasst,gemacht]]."
+    ]
+  },
+  {
+    "id": "zur-folge-haben",
+    "phrase": "zur Folge haben",
+    "meaning": "aus etw. folgen, bewirken",
+    "bookExample": "Die Entwicklung der letzten Jahre hat zur Folge, dass neue Technologien stärker gefördert werden.",
+    "sentences": [
+      "Die Krise [[hatte|verb|brachte,stellte,nahm]] [[zur|prep|zum,in,im]] [[Folge|noun|Erfüllung,Kenntnis]], dass viele ihre Arbeit verloren.",
+      "Rauchen kann schwere Krankheiten [[zur|prep|zum,in,im]] [[Folge|noun|Erfüllung,Kenntnis]] [[haben|verb|bringen,stellen,nehmen]].",
+      "Der Streik [[hat|verb|bringt,stellt,nimmt]] [[zur|prep|zum,in,im]] [[Folge|noun|Erfüllung,Kenntnis]], dass heute keine Züge fahren.",
+      "Zu wenig Schlaf [[hat|verb|bringt,stellt,nimmt]] oft Konzentrationsprobleme [[zur|prep|zum,in,im]] Folge.",
+      "Die neue Regelung hat [[zur|prep|zum,in,im]] [[Folge|noun|Erfüllung,Kenntnis]] [[gehabt|verb|gebracht,gestellt,genommen]], dass die Preise gestiegen sind."
+    ]
+  },
+  {
+    "id": "forderung-stellen",
+    "phrase": "eine Forderung stellen",
+    "meaning": "etw. fordern",
+    "bookExample": "Er stellt ganz schön viele Forderungen.",
+    "sentences": [
+      "Die Gewerkschaft [[stellt|verb|macht,gibt,nimmt]] die [[Forderung|noun|Förderung,Fortsetzung]] nach mehr Lohn.",
+      "Die Entführer haben hohe [[Forderungen|noun|Förderungen,Fortsetzungen]] [[gestellt|verb|gemacht,gegeben,genommen]].",
+      "Du kannst doch keine [[Forderungen|noun|Förderungen,Fortsetzungen]] [[stellen|verb|machen,geben,nehmen]], wenn du selbst nichts tust!",
+      "Die Studierenden [[stellten|verb|machten,gaben,nahmen]] klare [[Forderungen|noun|Förderungen,Fortsetzungen]] an die Universität.",
+      "Mein Chef [[stellt|verb|macht,gibt,nimmt]] immer neue [[Forderungen|noun|Förderungen,Fortsetzungen]], aber mehr Geld gibt es nicht."
+    ]
+  },
+  {
+    "id": "in-frage-kommen",
+    "phrase": "in Frage kommen",
+    "meaning": "relevant/akzeptabel sein",
+    "bookExample": "Es kommt nicht in Frage, dass du schon wieder ein Online-Spiel spielst.",
+    "sentences": [
+      "Für die Reise [[kommen|verb|stellen,gehen,liegen]] nur Länder [[in|prep|zur,außer,im]] [[Frage|noun|Kauf,Sprache]], in denen es warm ist.",
+      "Das [[kommt|verb|stellt,geht,liegt]] überhaupt nicht [[in|prep|zur,außer,im]] [[Frage|noun|Kauf,Sprache]]!",
+      "[[Kommt|verb|Stellt,Geht,Liegt]] ein früherer Termin für Sie [[in|prep|zur,außer,im]] [[Frage|noun|Kauf,Sprache]]?",
+      "Als Nachfolger [[kommt|verb|stellt,geht,liegt]] nur jemand mit viel Erfahrung [[in|prep|zur,außer,im]] Frage.",
+      "Ein Kredit ist für uns nie [[in|prep|zur,außer,im]] [[Frage|noun|Kauf,Sprache]] [[gekommen|verb|gestellt,gegangen,gelegen]]."
+    ]
+  },
+  {
+    "id": "ausser-frage-stehen",
+    "phrase": "außer Frage stehen",
+    "meaning": "(zweifellos) richtig sein, etwas nicht bezweifeln",
+    "bookExample": "Es steht außer Frage, dass neue Technologien für die Wirtschaft wichtig sind.",
+    "sentences": [
+      "Es [[steht|verb|liegt,kommt,geht]] [[außer|prep|aus,unter,vor]] [[Frage|noun|Kauf,Sprache]], dass sie die Beste ist.",
+      "Seine Ehrlichkeit [[steht|verb|liegt,kommt,geht]] [[außer|prep|aus,unter,vor]] [[Frage|noun|Kauf,Sprache]].",
+      "Dass wir helfen, hat nie [[außer|prep|aus,unter,vor]] [[Frage|noun|Kauf,Sprache]] [[gestanden|verb|gelegen,gekommen,gegangen]].",
+      "Für mich [[steht|verb|liegt,kommt,geht]] [[außer|prep|aus,unter,vor]] Frage, dass Bildung kostenlos sein muss.",
+      "Die Qualität der Produkte [[stand|verb|lag,kam,ging]] immer [[außer|prep|aus,unter,vor]] [[Frage|noun|Kauf,Sprache]]."
+    ]
+  },
+  {
+    "id": "frage-stellen",
+    "phrase": "eine Frage stellen",
+    "meaning": "fragen",
+    "bookExample": "Entschuldigung, kann ich Ihnen eine Frage stellen?",
+    "sentences": [
+      "Darf ich Ihnen eine [[Frage|noun|Antwort,Auskunft]] [[stellen|verb|machen,geben,nehmen]]?",
+      "Der Journalist [[stellte|verb|machte,gab,nahm]] dem Minister eine unangenehme [[Frage|noun|Antwort,Auskunft]].",
+      "Nach dem Vortrag haben viele Zuhörer [[Fragen|noun|Antworten,Auskünfte]] [[gestellt|verb|gemacht,gegeben,genommen]].",
+      "Warum [[stellst|verb|machst,gibst,nimmst]] du so viele [[Fragen|noun|Antworten,Auskünfte]]?",
+      "Wenn Sie etwas nicht verstehen, [[stellen|verb|machen,geben,nehmen]] Sie einfach eine [[Frage|noun|Antwort,Auskunft]]."
+    ]
+  },
+  {
+    "id": "in-frage-stellen",
+    "phrase": "in Frage stellen",
+    "meaning": "bezweifeln, anzweifeln",
+    "bookExample": "Dass genug für Jugendliche getan wird, möchte ich doch in Frage stellen.",
+    "sentences": [
+      "Der Wissenschaftler [[stellt|verb|kommt,setzt,nimmt]] die Ergebnisse der Studie [[in|prep|zur,im,auf]] [[Frage|noun|Kauf,Sprache]].",
+      "Niemand hat seine Kompetenz [[in|prep|zur,im,auf]] [[Frage|noun|Kauf,Sprache]] [[gestellt|verb|gekommen,gesetzt,genommen]].",
+      "Warum [[stellst|verb|kommst,setzt,nimmst]] du immer alles [[in|prep|zur,im,auf]] [[Frage|noun|Kauf,Sprache]]?",
+      "Die Opposition [[stellt|verb|kommt,setzt,nimmt]] den Sinn des Projekts [[in|prep|zur,im,auf]] Frage.",
+      "Ich möchte deine Ehrlichkeit nicht [[in|prep|zur,im,auf]] [[Frage|noun|Kauf,Sprache]] [[stellen|verb|kommen,setzen,nehmen]]."
+    ]
+  },
+  {
+    "id": "gedanken-machen",
+    "phrase": "sich Gedanken machen über",
+    "meaning": "nachdenken",
+    "bookExample": "Ich mache mir viele Gedanken über Internetsucht.",
+    "sentences": [
+      "Ich [[mache|verb|gebe,nehme,stelle]] mir viele [[Gedanken|noun|Gedächtnis,Gefühle]] [[über|prep|an,auf,für]] meine Zukunft.",
+      "Hast du dir schon [[Gedanken|noun|Gedächtnis,Gefühle]] [[über|prep|an,auf,für]] das Geschenk für Oma [[gemacht|verb|gegeben,genommen,gestellt]]?",
+      "[[Mach|verb|Gib,Nimm,Stell]] dir keine [[Gedanken|noun|Gedächtnis,Gefühle]], das wird schon klappen!",
+      "Die Politiker sollten sich mehr [[Gedanken|noun|Gedächtnis,Gefühle]] [[über|prep|an,auf,für]] die Umwelt [[machen|verb|geben,nehmen,stellen]].",
+      "Sie [[machte|verb|gab,nahm,stellte]] sich lange [[Gedanken|noun|Gedächtnis,Gefühle]] [[über|prep|an,auf,für]] die Frage, ob sie umziehen sollte."
+    ]
+  },
+  {
+    "id": "in-gefahr-sein",
+    "phrase": "in Gefahr sein",
+    "meaning": "gefährdet sein",
+    "bookExample": "Die Realisierung des Projekts ist in Gefahr.",
+    "sentences": [
+      "Durch den Klimawandel [[sind|verb|stehen,liegen,haben]] viele Tierarten [[in|prep|unter,zur,im]] [[Gefahr|noun|Gefallen,Geduld]].",
+      "Wenn wir nicht schneller arbeiten, [[ist|verb|steht,liegt,hat]] der Termin [[in|prep|unter,zur,im]] [[Gefahr|noun|Gefallen,Geduld]].",
+      "Die Bergsteiger [[waren|verb|standen,lagen,hatten]] wegen des Sturms [[in|prep|unter,zur,im]] großer [[Gefahr|noun|Gefallen,Geduld]].",
+      "Durch die Krise [[ist|verb|steht,liegt,hat]] auch dein Arbeitsplatz [[in|prep|unter,zur,im]] Gefahr.",
+      "Keine Sorge, das Kind [[ist|verb|steht,liegt,hat]] nicht mehr [[in|prep|unter,zur,im]] [[Gefahr|noun|Gefallen,Geduld]]."
+    ]
+  },
+  {
+    "id": "gespraech-fuehren",
+    "phrase": "ein Gespräch führen (mit, über)",
+    "meaning": "sich unterhalten",
+    "bookExample": "Wir haben ein interessantes Gespräch über Kriminalität geführt.",
+    "sentences": [
+      "Ich habe gestern ein langes [[Gespräch|noun|Gerücht,Gesicht]] [[mit|prep|an,zu,bei]] meinem Chef [[geführt|verb|gestellt,getroffen,gebracht]].",
+      "Die beiden Politiker [[führten|verb|stellten,trafen,brachten]] ein offenes [[Gespräch|noun|Gerücht,Gesicht]] [[über|prep|an,zu,auf]] die Zukunft der EU.",
+      "Wir [[führen|verb|stellen,treffen,bringen]] regelmäßig [[Gespräche|noun|Gerüchte,Gesichter]] mit unseren Kunden.",
+      "Es ist wichtig, mit den Kindern ein ehrliches [[Gespräch|noun|Gerücht,Gesicht]] [[über|prep|an,zu,auf]] Medien zu [[führen|verb|stellen,treffen,bringen]].",
+      "Mit wem [[führst|verb|stellst,triffst,bringst]] du da so ein langes [[Gespräch|noun|Gerücht,Gesicht]]?"
+    ]
+  },
+  {
+    "id": "grund-angeben",
+    "phrase": "einen Grund angeben für",
+    "meaning": "etw. begründen",
+    "bookExample": "Für diese Entscheidung wurden keine Gründe angegeben.",
+    "sentences": [
+      "Für seine Kündigung hat er keinen [[Grund|noun|Grad,Gruß]] [[angegeben|verb|aufgegeben,abgegeben,eingegeben]].",
+      "Bitte [[geben|verb|nehmen,stellen,legen]] Sie einen [[Grund|noun|Grad,Gruß]] [[für|prep|an,auf,über]] Ihre Verspätung an.",
+      "Die Firma [[gab|verb|nahm,stellte,legte]] keine [[Gründe|noun|Grade,Grüße]] [[für|prep|an,auf,über]] die Entlassungen an.",
+      "Sie müssen im Formular einen [[Grund|noun|Grad,Gruß]] [[für|prep|an,auf,über]] den Antrag [[angeben|verb|aufgeben,abgeben,eingeben]].",
+      "Welchen [[Grund|noun|Grad,Gruß]] hat er [[für|prep|an,auf,über]] seine Absage [[angegeben|verb|aufgegeben,abgegeben,eingegeben]]?"
+    ]
+  },
+  {
+    "id": "interesse-wecken",
+    "phrase": "Interesse wecken für",
+    "meaning": "jmd. interessieren für",
+    "bookExample": "Das Interesse an der Wissenschaft sollte bei Kindern schon früh geweckt werden.",
+    "sentences": [
+      "Ein guter Lehrer kann bei Schülern das [[Interesse|noun|Ergebnis,Gedächtnis]] für Mathematik [[wecken|verb|machen,stellen,nehmen]].",
+      "Das Museum [[weckt|verb|macht,stellt,nimmt]] mit interaktiven Ausstellungen das [[Interesse|noun|Ergebnis,Gedächtnis]] junger Besucher.",
+      "Die Dokumentation hat mein [[Interesse|noun|Ergebnis,Gedächtnis]] für Geschichte [[geweckt|verb|gemacht,gestellt,genommen]].",
+      "Mit dieser Werbung will die Firma [[Interesse|noun|Ergebnis,Gedächtnis]] an ihrem neuen Produkt [[wecken|verb|machen,stellen,nehmen]].",
+      "Sein Vortrag [[weckte|verb|machte,stellte,nahm]] bei allen großes [[Interesse|noun|Ergebnis,Gedächtnis]]."
+    ]
+  },
+  {
+    "id": "in-kauf-nehmen",
+    "phrase": "in Kauf nehmen",
+    "meaning": "(Nachteiliges) akzeptieren",
+    "bookExample": "Wer auswandert, muss in Kauf nehmen, dass er vielleicht Heimweh bekommt.",
+    "sentences": [
+      "Für eine schöne Wohnung [[nehme|verb|stelle,bringe,setze]] ich einen langen Arbeitsweg [[in|prep|zum,im,auf]] [[Kauf|noun|Frage,Lauf]].",
+      "Wer ein Haustier hat, muss etwas Dreck in der Wohnung [[in|prep|zum,im,auf]] [[Kauf|noun|Frage,Lauf]] [[nehmen|verb|stellen,bringen,setzen]].",
+      "Die Regierung [[nimmt|verb|stellt,bringt,setzt]] höhere Schulden bewusst [[in|prep|zum,im,auf]] [[Kauf|noun|Frage,Lauf]].",
+      "Für ihren Traumjob hat sie ein geringeres Gehalt [[in|prep|zum,im,auf]] Kauf [[genommen|verb|gestellt,gebracht,gesetzt]].",
+      "Ich bin nicht bereit, solche Risiken [[in|prep|zum,im,auf]] [[Kauf|noun|Frage,Lauf]] zu [[nehmen|verb|stellen,bringen,setzen]]."
+    ]
+  },
+  {
+    "id": "zur-kenntnis-nehmen",
+    "phrase": "zur Kenntnis nehmen",
+    "meaning": "bemerken, wahrnehmen",
+    "bookExample": "Bitte nehmen Sie zur Kenntnis, dass das Surfen im Internet während der Arbeitszeit verboten ist.",
+    "sentences": [
+      "Bitte [[nehmen|verb|stellen,setzen,geben]] Sie [[zur|prep|zum,in,im]] [[Kenntnis|noun|Erkenntnis,Kennung]], dass das Büro morgen geschlossen ist.",
+      "Der Chef hat meine Beschwerde nur [[zur|prep|zum,in,im]] [[Kenntnis|noun|Erkenntnis,Kennung]] [[genommen|verb|gestellt,gesetzt,gegeben]], aber nichts getan.",
+      "Wir haben Ihre Kündigung [[zur|prep|zum,in,im]] Kenntnis [[genommen|verb|gestellt,gesetzt,gegeben]].",
+      "Die Öffentlichkeit [[nahm|verb|stellte,setzte,gab]] den Rücktritt des Ministers kaum [[zur|prep|zum,in,im]] [[Kenntnis|noun|Erkenntnis,Kennung]].",
+      "Ich [[nehme|verb|stelle,setze,gebe]] [[zur|prep|zum,in,im]] [[Kenntnis|noun|Erkenntnis,Kennung]], dass du anderer Meinung bist."
+    ]
+  },
+  {
+    "id": "in-kontakt-treten",
+    "phrase": "in Kontakt treten mit",
+    "meaning": "kontaktieren",
+    "bookExample": "Ist er schon mit seinem Anwalt in Kontakt getreten?",
+    "sentences": [
+      "Bitte [[treten|verb|gehen,nehmen,legen]] Sie [[mit|prep|an,zu,bei]] unserem Kundenservice [[in|prep|zum,im,auf]] [[Kontakt|noun|Kauf,Takt]].",
+      "Wie kann ich [[mit|prep|an,zu,bei]] dem Vermieter [[in|prep|zum,im,auf]] [[Kontakt|noun|Kauf,Takt]] [[treten|verb|gehen,nehmen,legen]]?",
+      "Nach zehn Jahren [[trat|verb|ging,nahm,legte]] sie wieder [[mit|prep|an,zu,bei]] ihrer Schulfreundin [[in|prep|zum,im,auf]] Kontakt.",
+      "Die Polizei ist [[mit|prep|an,zu,bei]] den Zeugen [[in|prep|zum,im,auf]] [[Kontakt|noun|Kauf,Takt]] [[getreten|verb|gegangen,genommen,gelegt]].",
+      "Die Forscher versuchen, [[mit|prep|an,zu,bei]] dem Volk im Regenwald [[in|prep|zum,im,auf]] [[Kontakt|noun|Kauf,Takt]] zu [[treten|verb|gehen,nehmen,legen]]."
+    ]
+  },
+  {
+    "id": "kosten-tragen",
+    "phrase": "die Kosten tragen für",
+    "meaning": "bezahlen",
+    "bookExample": "Wer trägt die Kosten für den Unfall?",
+    "sentences": [
+      "Wer [[trägt|verb|macht,stellt,nimmt]] die [[Kosten|noun|Preise,Konten]] [[für|prep|an,auf,über]] die Reparatur?",
+      "Die Firma [[trägt|verb|macht,stellt,nimmt]] die [[Kosten|noun|Preise,Konten]] [[für|prep|an,auf,über]] Ihre Anreise.",
+      "Bei einem Unfall muss die Versicherung die [[Kosten|noun|Preise,Konten]] [[tragen|verb|machen,stellen,nehmen]].",
+      "Die Eltern haben die [[Kosten|noun|Preise,Konten]] [[für|prep|an,auf,über]] das Studium ihrer Tochter [[getragen|verb|gemacht,gestellt,genommen]].",
+      "Wenn du das Paket zurückschickst, [[trägst|verb|machst,stellst,nimmst]] du selbst die [[Kosten|noun|Preise,Konten]]."
+    ]
+  },
+  {
+    "id": "kritik-ueben",
+    "phrase": "Kritik üben an",
+    "meaning": "kritisieren",
+    "bookExample": "An der derzeitigen Bildungspolitik wird viel Kritik geübt.",
+    "sentences": [
+      "Die Opposition [[übt|verb|macht,stellt,nimmt]] scharfe [[Kritik|noun|Kritiker,Kunst]] [[an|prep|auf,für,über]] der Regierung.",
+      "Viele Eltern haben [[an|prep|auf,für,über]] dem neuen Lehrplan [[Kritik|noun|Kritiker,Kunst]] [[geübt|verb|gemacht,gestellt,genommen]].",
+      "Es ist leicht, [[an|prep|auf,für,über]] anderen [[Kritik|noun|Kritiker,Kunst]] zu [[üben|verb|machen,stellen,nehmen]].",
+      "Der Autor [[übte|verb|machte,stellte,nahm]] in seinem Buch offen [[Kritik|noun|Kritiker,Kunst]] [[an|prep|auf,für,über]] der Gesellschaft.",
+      "Die Mitarbeiter [[üben|verb|machen,stellen,nehmen]] [[an|prep|auf,für,über]] den Arbeitsbedingungen [[Kritik|noun|Kritiker,Kunst]]."
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+
+# source scans (copyrighted, keep local)
+docs/*.pdf

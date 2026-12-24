@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "options": {
+    // Node is installed via fnm; make sure it is on PATH even if the shell profile doesn't load fnm.
+    "env": { "PATH": "${env:APPDATA}\\fnm\\aliases\\default;${env:PATH}" },
+    // Run tasks in cmd.exe: PowerShell would pick npm.ps1 (blocked by the execution policy)
+    // and Windows PowerShell 5.1 does not support "&&".
+    "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+  },
+  "tasks": [
+    {
+      "label": "dev",
+      "detail": "Vite dev server on http://localhost:5173",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activesBegins": true,
+          "beginsPattern": "VITE",
+          "endsPattern": "ready in"
+        }
+      },
+      "group": "build"
+    },
+    {
+      "label": "preview",
+      "detail": "Build and serve the production build on http://localhost:4173",
+      "type": "shell",
+      "command": "npm run build && npm run preview",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite-preview",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activesBegins": true,
+          "beginsPattern": "> deutsch-lernen",
+          "endsPattern": "localhost:"
+        }
+      }
+    },
+    {
+      "label": "test",
+      "type": "shell",
+      "command": "npm test",
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "validate",
+      "type": "shell",
+      "command": "npm run validate",
+      "problemMatcher": []
+    }
+  ]
+}
