@@ -38,6 +38,8 @@ export type ModeId = 'mc' | 'input';
 export interface Exercise {
   mode: ModeId;
   phrase: PhraseData;
+  /** Index into `phrase.sentences` this exercise was built from. */
+  sentenceIndex: number;
   tokens: Token[];
   /** Indices into the gap list (order of appearance) that are blanked. */
   blanks: number[];

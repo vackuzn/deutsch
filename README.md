@@ -23,4 +23,13 @@ npm run build      # static build in dist/
 ```
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 
+## Feedback
+Every question has a "Feedback zu dieser Aufgabe" button. Feedback goes to a Cloudflare Worker (`worker/`),
+which checks a Turnstile captcha and rate-limits by IP, then opens a GitHub issue labelled `feedback`.
+Feedback is queued in localStorage while offline and sent later.
+
+- Client config (public): `.env` → `VITE_FEEDBACK_URL`, `VITE_TURNSTILE_SITE_KEY`
+- Worker secrets: `npx wrangler@4 secret put GITHUB_TOKEN -c worker/wrangler.toml` (same for `TURNSTILE_SECRET`)
+- Deploy the worker: `npm run worker:deploy`
+
 See `CLAUDE.md` for project rules (TDD) and the gap markup format.

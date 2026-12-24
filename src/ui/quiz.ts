@@ -2,6 +2,7 @@ import { solutionText } from '../core/parse';
 import type { AnswerResult, QuizSession } from '../core/session';
 import type { Exercise, GapType, SectionData } from '../core/types';
 import { h, header, mount } from './dom';
+import { feedbackPanel } from './feedback';
 import { record } from './store';
 import { summaryView } from './summary';
 
@@ -68,6 +69,9 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
     const controls = h('div', { class: 'controls' });
     const feedbackSlot = h('div');
     const isLast = session.index === session.total - 1;
+    let given: string[] | null = null;
+    let correct: boolean | null = null;
+    const report = feedbackPanel(() => ({ sectionId: section.id, exercise: ex, given, correct }));
 
     const goNext = () => {
       session.next();
@@ -77,6 +81,8 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
     const finish = (answers: string[]) => {
       const result = session.submit(answers);
       record(ex.phrase.id, result.ok);
+      given = answers;
+      correct = result.ok;
       return result;
     };
 
@@ -105,6 +111,7 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
       buttons.forEach((b, i) => (b.dataset.value = ex.options![i]));
       controls.append(h('div', { class: 'options' }, ...buttons));
       document.onkeydown = (e) => {
+        if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
         const n = Number(e.key);
         if (!session.answered && n >= 1 && n <= buttons.length) buttons[n - 1].click();
       };
@@ -179,6 +186,7 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
         sentence,
         controls,
         feedbackSlot,
+        report,
       ),
     );
   };

@@ -54,11 +54,11 @@ export function buildExercise(phrase: PhraseData, sentenceIndex: number, mode: M
     // Pick a gap type first so verb/noun/prep come up evenly, then a gap of that type.
     const type = pick([...new Set(gaps.map((g) => g.type))], rng);
     const blank = pick(indices.filter((i) => gaps[i].type === type), rng);
-    return { mode, phrase, tokens, gaps, blanks: [blank], options: mcOptions(gaps[blank], pool, rng) };
+    return { mode, phrase, sentenceIndex, tokens, gaps, blanks: [blank], options: mcOptions(gaps[blank], pool, rng) };
   }
   const count = gaps.length >= 2 && rng() < 0.5 ? 2 : 1;
   const blanks = shuffle(indices, rng).slice(0, count).sort((a, b) => a - b);
-  return { mode, phrase, tokens, gaps, blanks };
+  return { mode, phrase, sentenceIndex, tokens, gaps, blanks };
 }
 
 /** Build a practice session of n exercises, preferring weak and unseen phrases. */

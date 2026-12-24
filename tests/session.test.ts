@@ -6,7 +6,7 @@ import type { Exercise, PhraseData } from '../src/core/types';
 function exercise(id: string, src: string, blanks: number[], mode: Exercise['mode'] = 'input'): Exercise {
   const phrase: PhraseData = { id, phrase: id, meaning: '', bookExample: '', sentences: [src] };
   const { tokens, gaps } = parseSentence(src);
-  return { mode, phrase, tokens, gaps, blanks };
+  return { mode, phrase, sentenceIndex: 0, tokens, gaps, blanks };
 }
 
 const e1 = exercise('a', 'Er [[brachte|verb]] es [[zum|prep]] [[Ausdruck|noun]].', [0, 2]);

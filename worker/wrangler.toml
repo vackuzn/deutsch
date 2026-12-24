@@ -1,0 +1,18 @@
+# Feedback endpoint: https://deutsch-feedback.deutschlern.workers.dev
+# Deploy:  npm run worker:deploy
+# Secrets: npx wrangler secret put GITHUB_TOKEN     -c worker/wrangler.toml
+#          npx wrangler secret put TURNSTILE_SECRET -c worker/wrangler.toml
+name = "deutsch-feedback"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GITHUB_REPO = "vackuzn/deutsch"
+ALLOWED_ORIGINS = "https://vackuzn.github.io,http://localhost:5173,http://localhost:4173"
+
+# 5 requests per minute per client IP (see FEEDBACK_LIMITER in src/index.ts).
+[[ratelimits]]
+name = "FEEDBACK_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }

@@ -86,6 +86,64 @@ describe('UI smoke test', () => {
     expect(root.querySelectorAll('.correction')).toHaveLength(inputs.length);
   });
 
+  it('hides the feedback button when feedback is not configured', async () => {
+    const { root, go } = await boot();
+    go('#/quiz/nvv/mc');
+    expect(root.querySelector('button.report-toggle')).toBeNull();
+  });
+
+  it('sends feedback on a question without answering it', async () => {
+    const { root, go } = await boot();
+    const { configureFeedback } = await import('../src/ui/feedback');
+    const fetchFn = vi.fn(async () => new Response('{}', { status: 201 }));
+    configureFeedback({ url: 'https://fb.example/', appVersion: 'test', getToken: async () => 'tok', fetchFn });
+    go('#/quiz/nvv/mc');
+
+    root.querySelector<HTMLButtonElement>('button.report-toggle')!.click();
+    const form = root.querySelector<HTMLFormElement>('form.report')!;
+    expect(text(form)).toMatch(/öffentlich/i);
+    const textarea = form.querySelector('textarea')!;
+    const send = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    expect(send.disabled).toBe(true);
+
+    // typing a digit into the textarea must not pick an answer option
+    textarea.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+    expect(root.querySelector('.feedback')).toBeNull();
+
+    textarea.value = 'Der Satz klingt komisch.';
+    textarea.dispatchEvent(new Event('input'));
+    expect(send.disabled).toBe(false);
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(text(root.querySelector('.report-status'))).toMatch(/Danke/));
+
+    const body = JSON.parse((fetchFn.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.turnstileToken).toBe('tok');
+    expect(body.payload).toMatchObject({ text: 'Der Satz klingt komisch.', sectionId: 'nvv', mode: 'mc', given: null, correct: null, appVersion: 'test' });
+    expect(window.localStorage.getItem('feedback.queue.v1')).toBeNull();
+  });
+
+  it('includes the answer and keeps feedback queued while offline', async () => {
+    const { root, go } = await boot();
+    const { configureFeedback } = await import('../src/ui/feedback');
+    const fetchFn = vi.fn(async () => { throw new TypeError('offline'); });
+    configureFeedback({ url: 'https://fb.example/', appVersion: 'test', getToken: async () => 'tok', fetchFn });
+    go('#/quiz/nvv/input');
+
+    const inputs = root.querySelectorAll<HTMLInputElement>('input.gap-input');
+    for (const inp of inputs) inp.value = 'falsch';
+    root.querySelector<HTMLButtonElement>('.controls button.primary')!.click();
+
+    root.querySelector<HTMLButtonElement>('button.report-toggle')!.click();
+    const form = root.querySelector<HTMLFormElement>('form.report')!;
+    form.querySelector('textarea')!.value = 'Meine Antwort war auch richtig';
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(text(root.querySelector('.report-status'))).toMatch(/später/));
+
+    const queued = JSON.parse(window.localStorage.getItem('feedback.queue.v1')!);
+    expect(queued).toHaveLength(1);
+    expect(queued[0]).toMatchObject({ mode: 'input', correct: false, given: [...inputs].map(() => 'falsch') });
+  });
+
   it('umlaut buttons insert into the input', async () => {
     const { root, go } = await boot();
     go('#/quiz/nvv/input');

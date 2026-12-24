@@ -215,3 +215,25 @@ h2 { margin: 0 0 4px; font-size: 1.1rem; }
   .options { grid-template-columns: 1fr; }
   .sentence { font-size: 1.15rem; }
 }
+
+/* Feedback on a question */
+.report-toggle[hidden] { display: none; }
+.report-wrap { margin-top: 20px; text-align: center; }
+.report { display: grid; gap: 8px; text-align: left; }
+.report textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.report textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.report-note { margin: 0; font-size: 0.8rem; }
+.report-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.report-status { margin: 8px 0 0; font-size: 0.9rem; }
+.report-status:empty { display: none; }
+.turnstile-slot { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 10; }

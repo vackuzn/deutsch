@@ -125,3 +125,12 @@ describe('buildSession', () => {
     expect(weakFirst).toBeGreaterThan(60);
   });
 });
+
+describe('exercise source reference', () => {
+  it('remembers which sentence of the phrase it was built from', () => {
+    const p: PhraseData = { ...p1, sentences: [...p1.sentences, 'Sie [[brachte|verb|stellte,machte,nahm]] es [[zum|prep|zur,im]] [[Ausdruck|noun|Eindruck,Abschluss]].'] };
+    const pool = distractorPool(section);
+    expect(buildExercise(p, 1, 'mc', pool, seeded(3)).sentenceIndex).toBe(1);
+    expect(buildExercise(p, 0, 'input', pool, seeded(3)).sentenceIndex).toBe(0);
+  });
+});
