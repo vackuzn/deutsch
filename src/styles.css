@@ -151,8 +151,17 @@ h2 { margin: 0 0 4px; font-size: 1.1rem; }
 }
 .gap-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .gap-input.correct { background: var(--good-soft); border-color: var(--good); }
-.gap-input.wrong { background: var(--bad-soft); border-color: var(--bad); text-decoration: line-through; }
-.correction { margin-left: 6px; color: var(--good); font-weight: 700; }
+.gap-input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.gap-input.correct { color: var(--good); font-weight: 600; }
+.gap-input.retry { border-color: var(--bad); }
+.gap-input.revealed { background: var(--bad-soft); border-color: var(--bad); font-weight: 600; }
+
+.attempt-status, .guesses p, .reveal p { margin: 0; font-size: 0.95rem; }
+.attempt-status:empty, .guesses:empty, .reveal:empty { display: none; }
+.guesses s { color: var(--bad); }
+.reveal { display: flex; flex-wrap: wrap; gap: 8px; }
+.reveal p { flex-basis: 100%; }
+.btn.danger { border-color: var(--bad); color: var(--bad); }
 
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .option { justify-content: flex-start; font-size: 1.05rem; }

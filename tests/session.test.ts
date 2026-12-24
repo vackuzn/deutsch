@@ -48,6 +48,15 @@ describe('QuizSession', () => {
     expect(() => s.submit(['brachte', 'Ausdruck'])).toThrow();
   });
 
+  it('accepts a result determined elsewhere, once per exercise', () => {
+    const s = new QuizSession([e2]);
+    const r = { ok: false, perBlank: [{ ok: false as const }], notes: [] };
+    s.complete(r);
+    expect(s.answered).toBe(true);
+    expect(s.summary().missed.map((p) => p.id)).toEqual(['b']);
+    expect(() => s.complete(r)).toThrow();
+  });
+
   it('cannot go next before submitting', () => {
     expect(() => new QuizSession([e1]).next()).toThrow();
   });

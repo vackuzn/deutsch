@@ -74,16 +74,76 @@ describe('UI smoke test', () => {
     expect(answers).toBe(SESSION_LENGTH);
   });
 
-  it('input mode marks wrong answers and shows the corrections', async () => {
-    const { root, go } = await boot();
-    go('#/quiz/nvv/input');
-    const inputs = root.querySelectorAll<HTMLInputElement>('input.gap-input');
-    expect(inputs.length).toBeGreaterThanOrEqual(1);
-    expect(root.querySelectorAll('.umlauts button')).toHaveLength(7);
-    for (const inp of inputs) inp.value = 'falsch';
-    root.querySelector<HTMLButtonElement>('.controls button.primary')!.click();
-    expect(root.querySelector('.feedback.bad')).not.toBeNull();
-    expect(root.querySelectorAll('.correction')).toHaveLength(inputs.length);
+  describe('input mode', () => {
+    async function bootInput(blanks: number[]) {
+      const { root } = await boot();
+      const { runQuiz } = await import('../src/ui/quiz');
+      const { QuizSession } = await import('../src/core/session');
+      const { parseSentence } = await import('../src/core/parse');
+      const src = 'Er [[brachte|verb]] es [[zum|prep]] [[Ausdruck|noun]].';
+      const phrase = { id: 'p1', phrase: 'zum Ausdruck bringen', meaning: 'äußern', bookExample: '', sentences: [src] };
+      const session = new QuizSession([{ mode: 'input', phrase, sentenceIndex: 0, ...parseSentence(src), blanks }]);
+      runQuiz(root, { id: 'nvv', title: '', description: '', phrases: [phrase] }, session, () => {});
+      const inputs = [...root.querySelectorAll<HTMLInputElement>('input.gap-input')];
+      const answer = (...values: string[]) => {
+        inputs.forEach((inp, i) => { if (!inp.disabled) inp.value = values[i]; });
+        root.querySelector<HTMLButtonElement>('.controls button.primary')!.click();
+      };
+      const button = (label: RegExp) => [...root.querySelectorAll('button')].find((b) => label.test(text(b)));
+      const stored = () => JSON.parse(window.localStorage.getItem('progress.v1') ?? '{}').p1;
+      return { root, session, inputs, answer, button, stored };
+    }
+
+    it('keeps the question open after a mistake, fixes correct gaps and lists previous guesses', async () => {
+      const { root, inputs, answer, button, stored } = await bootInput([0, 2]);
+      expect(root.querySelectorAll('.umlauts button')).toHaveLength(7);
+      answer('brachte', 'Eindruck');
+      expect(root.querySelector('.feedback')).toBeNull();
+      expect(inputs[0].disabled).toBe(true);
+      expect(inputs[0].classList.contains('correct')).toBe(true);
+      expect(inputs[1].disabled).toBe(false);
+      expect(inputs[1].value).toBe('');
+      expect(text(root.querySelector('.guesses'))).toContain('Eindruck');
+      expect(button(/Lösung/)).toBeUndefined();
+      expect(stored()).toBeUndefined();
+      answer('', 'Ausdruck');
+      expect(root.querySelector('.feedback.ok')).not.toBeNull();
+      expect(stored()).toMatchObject({ correct: 1, wrong: 0 });
+    });
+
+    it('shows the answer after three wrong attempts, only once confirmed', async () => {
+      const { root, session, inputs, answer, button, stored } = await bootInput([2]);
+      for (const g of ['x', 'y', 'z']) answer(g);
+      expect(button(/Lücke öffnen/)).toBeUndefined();
+      button(/Lösung zeigen/)!.click();
+      expect(root.querySelector('.feedback')).toBeNull();
+      expect(root.textContent).not.toContain('Ausdruck');
+      button(/Abbrechen/)!.click();
+      expect(button(/Ja/)).toBeUndefined();
+      button(/Lösung zeigen/)!.click();
+      button(/Ja/)!.click();
+      expect(root.querySelector('.feedback.bad')).not.toBeNull();
+      expect(inputs[0].value).toBe('Ausdruck');
+      expect(inputs[0].classList.contains('revealed')).toBe(true);
+      expect(stored()).toMatchObject({ correct: 0, wrong: 1 });
+      expect(session.summary().correct).toBe(0);
+    });
+
+    it('can open a single gap; the question then counts as failed once', async () => {
+      const { root, session, inputs, answer, button, stored } = await bootInput([0, 2]);
+      for (const g of ['x', 'y', 'z']) answer(g, g);
+      button(/Lücke öffnen.*Verb/)!.click();
+      button(/Ja/)!.click();
+      expect(inputs[0].value).toBe('brachte');
+      expect(inputs[0].disabled).toBe(true);
+      expect(root.querySelector('.feedback')).toBeNull();
+      expect(stored()).toMatchObject({ correct: 0, wrong: 1 });
+      expect(button(/Lücke öffnen/)).toBeUndefined();
+      answer('', 'Ausdruck');
+      expect(root.querySelector('.feedback.bad')).not.toBeNull();
+      expect(stored()).toMatchObject({ correct: 0, wrong: 1 });
+      expect(session.summary().correct).toBe(0);
+    });
   });
 
   it('hides the feedback button when feedback is not configured', async () => {

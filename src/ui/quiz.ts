@@ -1,13 +1,13 @@
+import type { InputRound } from '../core/inputRound';
 import { solutionText } from '../core/parse';
 import type { AnswerResult, QuizSession } from '../core/session';
-import type { Exercise, GapType, SectionData } from '../core/types';
+import type { Exercise, SectionData } from '../core/types';
 import { h, header, mount } from './dom';
 import { feedbackPanel, questionFeedback } from './feedback';
+import { inputControls } from './inputControls';
+import { TYPE_LABEL } from './labels';
 import { record } from './store';
 import { summaryView } from './summary';
-
-const TYPE_LABEL: Record<GapType, string> = { verb: 'Verb', noun: 'Nomen', prep: 'Präposition' };
-const UMLAUTS = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 
 /** Renders the sentence; blanked gaps become inputs (input mode) or placeholders (mc). */
 function sentenceNode(ex: Exercise, inputs: HTMLInputElement[]): HTMLElement {
@@ -48,7 +48,7 @@ function feedbackNode(ex: Exercise, result: AnswerResult, onNext: () => void, la
   return h(
     'section',
     { class: `feedback ${result.ok ? 'ok' : 'bad'}`, 'aria-live': 'polite' },
-    h('div', { class: 'verdict' }, result.ok ? '✓ Richtig!' : '✗ Leider falsch'),
+    h('div', { class: 'verdict' }, result.ok ? '✓ Richtig!' : ex.mode === 'input' ? '✗ Mit Hilfe gelöst – zählt als falsch' : '✗ Leider falsch'),
     ...result.notes.map((n) => h('div', { class: 'note' }, n)),
     h('p', { class: 'solution' }, solutionText(ex.tokens)),
     h('p', { class: 'phrase-info' }, h('strong', {}, ex.phrase.phrase), ' – ', ex.phrase.meaning),
@@ -116,62 +116,22 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
         if (!session.answered && n >= 1 && n <= buttons.length) buttons[n - 1].click();
       };
     } else {
-      let lastFocused = inputs[0];
-      for (const inp of inputs) inp.addEventListener('focus', () => (lastFocused = inp));
-      const check = h('button', { class: 'btn primary' }, 'Prüfen');
-      const submit = () => {
-        if (session.answered) return;
-        if (inputs.every((i) => !i.value.trim())) {
-          inputs[0].focus();
-          return;
+      let recorded = false;
+      const onChange = (round: InputRound) => {
+        given = round.given;
+        correct = round.done && !round.failed;
+        // A reveal counts as failed right away, even if the user leaves before finishing.
+        if (!recorded && (round.done || round.failed)) {
+          record(ex.phrase.id, correct);
+          recorded = true;
         }
-        const result = finish(inputs.map((i) => i.value));
-        inputs.forEach((inp, k) => {
-          inp.disabled = true;
-          const gap = ex.gaps[ex.blanks[k]];
-          inp.classList.add(result.perBlank[k].ok ? 'correct' : 'wrong');
-          if (!result.perBlank[k].ok) inp.after(h('span', { class: 'correction' }, gap.answer));
-        });
-        check.remove();
-        umlauts.remove();
+        if (!round.done) return;
+        const result = round.result();
+        session.complete(result);
         feedbackSlot.replaceChildren(feedbackNode(ex, result, goNext, isLast));
       };
-      check.addEventListener('click', submit);
-      inputs.forEach((inp, k) =>
-        inp.addEventListener('keydown', (e) => {
-          if (e.key !== 'Enter') return;
-          e.preventDefault();
-          if (k < inputs.length - 1 && !inputs[k + 1].value) inputs[k + 1].focus();
-          else submit();
-        }),
-      );
-      const umlauts = h(
-        'div',
-        { class: 'umlauts' },
-        ...UMLAUTS.map((ch) =>
-          h(
-            'button',
-            {
-              class: 'btn key-btn',
-              type: 'button',
-              // keep focus in the input on mobile
-              onmousedown: (e: Event) => e.preventDefault(),
-              onclick: () => {
-                const inp = lastFocused;
-                const s = inp.selectionStart ?? inp.value.length;
-                const end = inp.selectionEnd ?? s;
-                inp.value = inp.value.slice(0, s) + ch + inp.value.slice(end);
-                inp.focus();
-                inp.setSelectionRange(s + 1, s + 1);
-              },
-            },
-            ch,
-          ),
-        ),
-      );
-      controls.append(umlauts, check);
+      controls.append(...inputControls(ex, inputs, onChange));
       document.onkeydown = null;
-      setTimeout(() => inputs[0]?.focus(), 0);
     }
 
     const pct = Math.round((100 * session.index) / session.total);

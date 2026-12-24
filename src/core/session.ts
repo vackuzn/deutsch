@@ -1,4 +1,5 @@
 import { checkAnswer, type CheckResult } from './check';
+import { spellingNotes } from './inputRound';
 import type { Exercise, PhraseData } from './types';
 
 export interface AnswerResult {
@@ -36,10 +37,16 @@ export class QuizSession {
     if (this.answered) throw new Error('Exercise already answered');
     if (answers.length !== ex.blanks.length) throw new Error(`Expected ${ex.blanks.length} answers`);
     const perBlank = ex.blanks.map((b, i) => checkAnswer(answers[i], ex.gaps[b]));
-    const notes = perBlank.flatMap((r) => (r.ok && !r.exact ? [r.note] : []));
-    const result = { ok: perBlank.every((r) => r.ok), perBlank, notes };
-    this.results.push(result);
+    const result = { ok: perBlank.every((r) => r.ok), perBlank, notes: spellingNotes(perBlank) };
+    this.complete(result);
     return result;
+  }
+
+  /** Stores a result determined elsewhere (see InputRound). */
+  complete(result: AnswerResult): void {
+    if (this.done) throw new Error('Session is finished');
+    if (this.answered) throw new Error('Exercise already answered');
+    this.results.push(result);
   }
 
   next(): void {
