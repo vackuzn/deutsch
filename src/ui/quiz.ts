@@ -6,8 +6,7 @@ import { h, header, mount } from './dom';
 import { feedbackPanel, questionFeedback } from './feedback';
 import { inputControls } from './inputControls';
 import { TYPE_LABEL } from './labels';
-import { record } from './store';
-import { summaryView } from './summary';
+import { record, recordFirstTry } from './store';
 
 /** Renders the sentence; blanked gaps become inputs (input mode) or placeholders (mc). */
 function sentenceNode(ex: Exercise, inputs: HTMLInputElement[]): HTMLElement {
@@ -48,7 +47,7 @@ function feedbackNode(ex: Exercise, result: AnswerResult, onNext: () => void, la
   return h(
     'section',
     { class: `feedback ${result.ok ? 'ok' : 'bad'}`, 'aria-live': 'polite' },
-    h('div', { class: 'verdict' }, result.ok ? '✓ Richtig!' : ex.mode === 'input' ? '✗ Mit Hilfe gelöst – zählt als falsch' : '✗ Leider falsch'),
+    h('div', { class: 'verdict' }, result.ok ? (result.firstTry === false ? '✓ Richtig, aber nicht im ersten Versuch' : '✓ Richtig!') : ex.mode === 'input' ? '✗ Mit Hilfe gelöst – zählt als falsch' : '✗ Leider falsch'),
     ...result.notes.map((n) => h('div', { class: 'note' }, n)),
     h('p', { class: 'solution' }, solutionText(ex.tokens)),
     h('p', { class: 'phrase-info' }, h('strong', {}, ex.phrase.phrase), ' – ', ex.phrase.meaning),
@@ -56,19 +55,19 @@ function feedbackNode(ex: Exercise, result: AnswerResult, onNext: () => void, la
   );
 }
 
-export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSession, restart: () => void): void {
+export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSession, finishView: () => Node[]): void {
   const render = () => {
     const ex = session.current;
     if (!ex) {
       document.onkeydown = null;
-      mount(root, ...summaryView(section, session, restart));
+      mount(root, ...finishView());
       return;
     }
     const inputs: HTMLInputElement[] = [];
     const sentence = sentenceNode(ex, inputs);
     const controls = h('div', { class: 'controls' });
     const feedbackSlot = h('div');
-    const isLast = session.index === session.total - 1;
+    const isLast = () => session.index === session.total - 1;
     let given: string[] | null = null;
     let correct: boolean | null = null;
     const report = feedbackPanel(questionFeedback(() => ({ sectionId: section.id, exercise: ex, given, correct })));
@@ -81,6 +80,7 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
     const finish = (answers: string[]) => {
       const result = session.submit(answers);
       record(ex.phrase.id, result.ok);
+      recordFirstTry(ex.phrase.id, ex.mode, result.ok);
       given = answers;
       correct = result.ok;
       return result;
@@ -101,7 +101,7 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
                 if (gap.accepted.includes(b.dataset.value!)) b.classList.add('correct');
               }
               if (!result.ok) buttons[i].classList.add('wrong');
-              feedbackSlot.replaceChildren(feedbackNode(ex, result, goNext, isLast));
+              feedbackSlot.replaceChildren(feedbackNode(ex, result, goNext, isLast()));
             },
           },
           h('span', { class: 'key' }, String(i + 1)),
@@ -117,9 +117,15 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
       };
     } else {
       let recorded = false;
+      let firstTryRecorded = false;
       const onChange = (round: InputRound) => {
         given = round.given;
         correct = round.done && !round.failed;
+        // Saved at once, so leaving after a mistake does not avoid it.
+        if (!firstTryRecorded && round.firstTry !== null) {
+          recordFirstTry(ex.phrase.id, ex.mode, round.firstTry);
+          firstTryRecorded = true;
+        }
         // A reveal counts as failed right away, even if the user leaves before finishing.
         if (!recorded && (round.done || round.failed)) {
           record(ex.phrase.id, correct);
@@ -128,7 +134,7 @@ export function runQuiz(root: HTMLElement, section: SectionData, session: QuizSe
         if (!round.done) return;
         const result = round.result();
         session.complete(result);
-        feedbackSlot.replaceChildren(feedbackNode(ex, result, goNext, isLast));
+        feedbackSlot.replaceChildren(feedbackNode(ex, result, goNext, isLast()));
       };
       controls.append(...inputControls(ex, inputs, onChange));
       document.onkeydown = null;

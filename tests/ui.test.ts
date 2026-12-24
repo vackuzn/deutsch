@@ -83,7 +83,7 @@ describe('UI smoke test', () => {
       const src = 'Er [[brachte|verb]] es [[zum|prep]] [[Ausdruck|noun]].';
       const phrase = { id: 'p1', phrase: 'zum Ausdruck bringen', meaning: 'äußern', bookExample: '', sentences: [src] };
       const session = new QuizSession([{ mode: 'input', phrase, sentenceIndex: 0, ...parseSentence(src), blanks }]);
-      runQuiz(root, { id: 'nvv', title: '', description: '', phrases: [phrase] }, session, () => {});
+      runQuiz(root, { id: 'nvv', title: '', description: '', phrases: [phrase] }, session, () => []);
       const inputs = [...root.querySelectorAll<HTMLInputElement>('input.gap-input')];
       const answer = (...values: string[]) => {
         inputs.forEach((inp, i) => { if (!inp.disabled) inp.value = values[i]; });
@@ -105,10 +105,12 @@ describe('UI smoke test', () => {
       expect(inputs[1].value).toBe('');
       expect(text(root.querySelector('.guesses'))).toContain('Eindruck');
       expect(button(/Lösung/)).toBeUndefined();
-      expect(stored()).toBeUndefined();
+      // The missed first try is saved at once, so leaving the round does not avoid it.
+      expect(stored()).toMatchObject({ correct: 0, wrong: 0, mastery: { typed: [false] } });
       answer('', 'Ausdruck');
       expect(root.querySelector('.feedback.ok')).not.toBeNull();
-      expect(stored()).toMatchObject({ correct: 1, wrong: 0 });
+      expect(text(root.querySelector('.verdict'))).toMatch(/nicht im ersten Versuch/);
+      expect(stored()).toMatchObject({ correct: 1, wrong: 0, mastery: { typed: [false] } });
     });
 
     it('shows the answer after three wrong attempts, only once confirmed', async () => {
@@ -143,6 +145,105 @@ describe('UI smoke test', () => {
       expect(root.querySelector('.feedback.bad')).not.toBeNull();
       expect(stored()).toMatchObject({ correct: 0, wrong: 1 });
       expect(session.summary().correct).toBe(0);
+    });
+  });
+
+  describe('mixed mode', () => {
+    const solutions = async () => {
+      const { SECTIONS } = await import('../src/data/sections');
+      const { parseSentence } = await import('../src/core/parse');
+      return SECTIONS[0].phrases.flatMap((p) => p.sentences.map((s) => parseSentence(s)));
+    };
+
+    /** Answers the current question correctly by looking the sentence up in the data. */
+    async function answerRight(root: HTMLElement) {
+      const parts = [...root.querySelector('.sentence')!.childNodes];
+      const match = (await solutions()).find(
+        ({ tokens }) =>
+          tokens.length === parts.length &&
+          tokens.every((t, i) => {
+            const el = parts[i] as HTMLElement;
+            if (t.kind === 'text') return el.textContent === t.text;
+            return el.classList?.contains('filled') ? el.textContent === t.gap.answer : true;
+          }),
+      )!;
+      const open = match.tokens.flatMap((t, i) => (t.kind === 'gap' && !(parts[i] as HTMLElement).classList.contains('filled') ? [t.gap.answer] : []));
+      const inputs = root.querySelectorAll<HTMLInputElement>('input.gap-input');
+      if (inputs.length) {
+        inputs.forEach((inp, i) => (inp.value = open[i]));
+        root.querySelector<HTMLButtonElement>('.controls button.primary')!.click();
+      } else {
+        [...root.querySelectorAll<HTMLButtonElement>('button.option')].find((b) => b.dataset.value === open[0])!.click();
+      }
+      expect(root.querySelector('.feedback.ok')).not.toBeNull();
+      root.querySelector<HTMLButtonElement>('.feedback button')!.click();
+    }
+
+    it('section page shows progress, previews the next round and starts it', async () => {
+      const { root, go } = await boot();
+      go('#/section/nvv');
+      expect(text(root.querySelector('.level'))).toContain('0 %');
+      expect(text(root.querySelector('.legend'))).toContain('75 neu');
+      expect(text(root.querySelector('.next-round'))).toMatch(/6 neue/);
+      expect(root.querySelector('.next-round a.primary')!.getAttribute('href')).toBe('#/quiz/nvv/mixed');
+    });
+
+    it('plays a round and reports what changed', async () => {
+      const { root, go } = await boot();
+      go('#/quiz/nvv/mixed');
+      for (let i = 0; i < 12; i++) {
+        expect(text(root.querySelector('.topbar h1'))).toBe(`${i + 1} / 12`);
+        await answerRight(root);
+      }
+      const report = root.querySelector('.report-list')!;
+      expect(text(root)).toContain('Runde geschafft');
+      expect(text(report)).toMatch(/6 aufgestiegen/);
+      expect(text(root.querySelector('.level'))).toMatch(/0 %.*2 %/);
+      expect(text(root.querySelector('.level'))).toContain('+12 Schritte');
+      expect(text(root.querySelector('.upcoming'))).toMatch(/morgen.*6 Ausdrücke/i);
+      go('#/section/nvv');
+      expect(text(root.querySelector('.legend'))).toContain('6 in Arbeit');
+    });
+
+    it('says so when there is nothing to do today', async () => {
+      const now = new Date();
+      const day = (n: number) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n).getTime();
+      const { SECTIONS } = await import('../src/data/sections');
+      const mastery = { started: now.getTime(), recognized: true, typed: [true], refreshed: 0, recovering: false, due: day(1) };
+      window.localStorage.setItem('progress.v1', JSON.stringify(Object.fromEntries(SECTIONS[0].phrases.slice(0, 12).map((p) => [p.id, { correct: 1, wrong: 0, lastSeen: 1, mastery }]))));
+      const { root, go } = await boot();
+      go('#/section/nvv');
+      expect(text(root.querySelector('.next-round'))).toMatch(/Für heute reicht/);
+      expect(text(root.querySelector('.next-round'))).toMatch(/morgen.*12 Ausdrücke/i);
+      expect(root.querySelector('.next-round a')).toBeNull();
+      go('#/quiz/nvv/mixed');
+      expect(text(root.querySelector('.next-round'))).toMatch(/Für heute reicht/);
+    });
+
+    it('explains the steps with sources', async () => {
+      const { root, go } = await boot();
+      go('#/section/nvv');
+      expect(root.querySelector('dialog')!.open).toBe(false);
+      root.querySelector<HTMLButtonElement>('button.info')!.click();
+      const dialog = root.querySelector('dialog')!;
+      expect(dialog.open).toBe(true);
+      for (const label of ['Neu', 'Erkannt', 'Getippt', 'Gemeistert', 'Aufgefrischt', 'Gelernt']) expect(text(dialog)).toContain(label);
+      const links = [...dialog.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+      expect(links).toHaveLength(4);
+      for (const l of links) expect(l).toMatch(/^https:\/\/doi\.org\/10\./);
+      dialog.querySelector<HTMLButtonElement>('button.close')!.click();
+      expect(dialog.open).toBe(false);
+    });
+
+    it('overview shows a tile per phrase with details on tap', async () => {
+      const { root, go } = await boot();
+      go('#/list/nvv');
+      const tiles = root.querySelectorAll<HTMLButtonElement>('button.tile');
+      expect(tiles).toHaveLength(75);
+      tiles[0].click();
+      const { SECTIONS } = await import('../src/data/sections');
+      expect(text(root.querySelector('.tile-detail'))).toContain(SECTIONS[0].phrases[0].phrase);
+      expect(text(root.querySelector('.tile-detail'))).toContain('Neu');
     });
   });
 

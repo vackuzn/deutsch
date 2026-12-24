@@ -130,4 +130,22 @@ describe('InputRound', () => {
     r.attempt(['brachte', 'Ausdruck']);
     expect(() => r.attempt(['brachte', 'Ausdruck'])).toThrow();
   });
+
+  it('knows the first-try result as soon as it is decided', () => {
+    const r = two();
+    expect(r.firstTry).toBeNull();
+    r.attempt(['brachte', '']);
+    expect(r.firstTry).toBeNull();
+    r.attempt(['', 'Ausdruck']);
+    expect(r.firstTry).toBe(true);
+    expect(r.result().firstTry).toBe(true);
+  });
+
+  it('a later correct attempt is right, but not on the first try', () => {
+    const r = two();
+    r.attempt(['brachte', 'Eindruck']);
+    expect(r.firstTry).toBe(false);
+    r.attempt(['', 'Ausdruck']);
+    expect(r.result()).toMatchObject({ ok: true, firstTry: false });
+  });
 });

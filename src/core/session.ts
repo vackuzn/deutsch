@@ -4,6 +4,8 @@ import type { Exercise, PhraseData } from './types';
 
 export interface AnswerResult {
   ok: boolean;
+  /** Whether the first attempt was right; same as `ok` if there is only one attempt. */
+  firstTry?: boolean;
   perBlank: CheckResult[];
   notes: string[];
 }

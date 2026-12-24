@@ -1,13 +1,17 @@
 import { MODES } from '../core/exercise';
+import { sectionProgress } from '../core/mastery';
 import { sectionStats } from '../core/progress';
 import type { SectionData } from '../core/types';
 import { h, header } from './dom';
+import { nextRoundCard } from './nextRound';
+import { progressBar } from './progressBar';
+import { progressInfo } from './progressInfo';
 import { clearProgress, getProgress } from './store';
 
 export function sectionView(section: SectionData, rerender: () => void): Node[] {
-  const st = sectionStats(getProgress(), section.phrases.map((p) => p.id));
-  const answered = st.correct + st.wrong;
-  const accuracy = answered ? Math.round((100 * st.correct) / answered) : null;
+  const ids = section.phrases.map((p) => p.id);
+  const { seen } = sectionStats(getProgress(), ids);
+  const info = progressInfo();
 
   const modes = Object.values(MODES).map((m) =>
     h('a', { class: 'card link mode', href: `#/quiz/${section.id}/${m.id}` }, h('h2', {}, m.title), h('p', { class: 'muted' }, m.description)),
@@ -32,16 +36,13 @@ export function sectionView(section: SectionData, rerender: () => void): Node[] 
     h(
       'main',
       {},
-      h(
-        'div',
-        { class: 'stats' },
-        h('div', {}, h('strong', {}, `${st.seen}/${st.total}`), h('span', {}, 'geübt')),
-        h('div', {}, h('strong', {}, String(answered)), h('span', {}, 'Antworten')),
-        h('div', {}, h('strong', {}, accuracy === null ? '–' : `${accuracy}%`), h('span', {}, 'richtig')),
-      ),
+      progressBar(sectionProgress(getProgress(), ids), undefined, info.button),
+      nextRoundCard(section),
+      h('h2', { class: 'group' }, 'Frei üben'),
       ...modes,
       h('a', { class: 'card link', href: `#/list/${section.id}` }, h('h2', {}, 'Übersicht'), h('p', { class: 'muted' }, 'Alle Ausdrücke mit Bedeutung und Beispiel.')),
-      answered ? reset : null,
+      seen ? reset : null,
+      info.dialog,
     ),
   ];
 }

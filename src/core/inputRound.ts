@@ -40,6 +40,12 @@ export class InputRound {
     return this.gaps.some((g) => g.state === 'revealed');
   }
 
+  /** Result of the first try, or null while it is still open. */
+  get firstTry(): boolean | null {
+    if (this.wrongAttempts || this.failed) return false;
+    return this.done ? true : null;
+  }
+
   /** Wrong attempts left until revealing is allowed. */
   get attemptsLeft(): number {
     return Math.max(0, REVEAL_AFTER - this.wrongAttempts);
@@ -92,7 +98,7 @@ export class InputRound {
   result(): AnswerResult {
     if (!this.done) throw new Error('Round is not finished');
     const perBlank = this.gaps.map((g) => g.check);
-    return { ok: !this.failed, perBlank, notes: spellingNotes(perBlank) };
+    return { ok: !this.failed, firstTry: this.firstTry === true, perBlank, notes: spellingNotes(perBlank) };
   }
 }
 

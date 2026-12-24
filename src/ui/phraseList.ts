@@ -1,5 +1,6 @@
 import type { SectionData } from '../core/types';
 import { h, header } from './dom';
+import { masteryMap } from './masteryMap';
 import { getProgress } from './store';
 
 export function phraseListView(section: SectionData): Node[] {
@@ -27,5 +28,5 @@ export function phraseListView(section: SectionData): Node[] {
       for (const li of items) li.hidden = !!q && !li.dataset.search!.includes(q);
     },
   });
-  return [header('Übersicht', { href: `#/section/${section.id}` }), h('main', {}, search, list)];
+  return [header('Übersicht', { href: `#/section/${section.id}` }), h('main', {}, masteryMap(section), search, list)];
 }

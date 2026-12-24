@@ -1,7 +1,12 @@
+import { answerTyped, recognize, type Mastery } from './mastery';
+import type { ModeId } from './types';
+
 export interface PhraseStat {
   correct: number;
   wrong: number;
   lastSeen: number;
+  /** Missing for phrases last practiced before mastery was introduced. */
+  mastery?: Mastery;
 }
 
 export type Progress = Record<string, PhraseStat>;
@@ -37,11 +42,19 @@ export function recordResult(progress: Progress, phraseId: string, ok: boolean, 
   return {
     ...progress,
     [phraseId]: {
+      ...prev,
       correct: prev.correct + (ok ? 1 : 0),
       wrong: prev.wrong + (ok ? 0 : 1),
       lastSeen: now,
     },
   };
+}
+
+/** Updates the steps towards "learned"; `firstTry` is the result of the first attempt. */
+export function recordMastery(progress: Progress, phraseId: string, mode: ModeId, firstTry: boolean, now: number): Progress {
+  const prev = progress[phraseId] ?? { correct: 0, wrong: 0, lastSeen: now };
+  const update = mode === 'mc' ? recognize : answerTyped;
+  return { ...progress, [phraseId]: { ...prev, mastery: update(prev.mastery, firstTry, now) } };
 }
 
 /**

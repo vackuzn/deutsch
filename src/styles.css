@@ -10,6 +10,7 @@
   --good-soft: #e3f1ea;
   --bad: #c0392b;
   --bad-soft: #fbe9e7;
+  --step-learned: #17452f;
   --radius: 14px;
   color-scheme: light dark;
 }
@@ -27,6 +28,7 @@
     --good-soft: #1f3a2e;
     --bad: #ef7a6c;
     --bad-soft: #3d2320;
+    --step-learned: #c4f5de;
   }
 }
 
@@ -82,21 +84,85 @@ h2 { margin: 0 0 4px; font-size: 1.1rem; }
 .card.link:hover { border-color: var(--accent); }
 .card.link:active { transform: scale(0.99); }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+/* Progress towards "learned" */
+.overall { margin-bottom: 16px; }
+.level { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.level > :first-child { flex: 1; }
+.level strong { font-size: 1.4rem; }
+.gain { padding: 0 8px; border-radius: 999px; background: var(--good-soft); color: var(--good); font-size: 0.85rem; font-weight: 600; }
+.gain.loss { background: var(--border); color: var(--muted); }
+.stack { display: flex; height: 16px; margin: 8px 0; border-radius: 8px; overflow: hidden; background: var(--border); }
+.seg { transition: width 0.9s ease; box-shadow: inset -2px 0 var(--bg); }
+.seg:last-child { box-shadow: none; }
+.seg.learned, .swatch.learned { background: var(--step-learned); }
+.seg.mastered, .swatch.mastered { background: var(--accent); }
+.seg.typed, .swatch.typed { background: color-mix(in srgb, var(--accent) 60%, var(--bg)); }
+.seg.recognized, .swatch.recognized { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.seg.new, .swatch.new { background: var(--border); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; color: var(--muted); }
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; }
+.info {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  font: italic 700 1rem Georgia, serif;
+  cursor: pointer;
 }
-.stats > div {
-  background: var(--surface);
+.info::after { content: ''; position: absolute; inset: -9px; }
+
+.next-round { border-color: var(--accent); }
+.next-round ul { margin: 10px 0; padding: 0; list-style: none; }
+.next-round .near { margin-bottom: 12px; }
+.next-round .btn { width: 100%; }
+.group { margin: 24px 0 8px; }
+
+.info-dialog {
+  width: min(600px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px;
-  text-align: center;
+  background: var(--surface);
+  color: var(--text);
 }
-.stats strong { display: block; font-size: 1.3rem; }
-.stats span { color: var(--muted); font-size: 0.8rem; }
+.info-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.info-body { padding: 20px; }
+.info-body h2:focus { outline: none; }
+.info-body h3 { margin: 20px 0 8px; font-size: 1rem; }
+.info-body dt { font-weight: 650; }
+.info-body dd { margin: 0 0 8px; color: var(--muted); }
+.info-body ul { margin: 0; padding-left: 20px; }
+.reason { margin-bottom: 14px; }
+.reason p { margin: 2px 0; }
+.reason a { color: var(--accent); font-size: 0.85rem; text-decoration: underline; }
+.info-body .close { width: 100%; }
+
+.report-list { list-style: none; margin: 0; padding: 0; }
+.report-list li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.report-list p { margin: 0; font-size: 0.9rem; }
+.report-list .icon { flex: none; width: 1.4em; text-align: center; color: var(--accent); font-size: 1.2rem; }
+.report-list .top strong { color: var(--accent); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; }
+.tile {
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(to top, var(--accent) var(--fill), var(--surface) var(--fill));
+  cursor: pointer;
+}
+.tile.learned { background: var(--step-learned); }
+.tile[aria-pressed='true'] { outline: 3px solid var(--text); outline-offset: 1px; }
+.tile-detail { min-height: 104px; margin: 12px 0; }
+.tile-detail p { margin: 2px 0; }
+
+@media (prefers-reduced-motion: reduce) { .seg { transition: none; } }
 
 .btn {
   display: inline-flex;

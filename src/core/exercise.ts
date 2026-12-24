@@ -56,14 +56,16 @@ function mainBlank(gaps: Gap[], rng: Rng): number {
   return pick(gaps.flatMap((g, i) => (g.type === type ? [i] : [])), rng);
 }
 
-export function buildExercise(phrase: PhraseData, sentenceIndex: number, mode: ModeId, pool: Pool, rng: Rng = Math.random): Exercise {
+/** `inputBlanks` fixes the number of typed gaps; by default it is one or two at random. */
+export function buildExercise(phrase: PhraseData, sentenceIndex: number, mode: ModeId, pool: Pool, rng: Rng = Math.random, inputBlanks?: 1 | 2): Exercise {
   const { tokens, gaps } = parseSentence(phrase.sentences[sentenceIndex]);
   const main = mainBlank(gaps, rng);
   if (mode === 'mc') {
     return { mode, phrase, sentenceIndex, tokens, gaps, blanks: [main], options: mcOptions(gaps[main], pool, rng) };
   }
   const others = gaps.map((_, i) => i).filter((i) => i !== main);
-  const blanks = others.length && rng() < 0.5 ? [main, pick(others, rng)].sort((a, b) => a - b) : [main];
+  const second = inputBlanks ? inputBlanks === 2 : rng() < 0.5;
+  const blanks = others.length && second ? [main, pick(others, rng)].sort((a, b) => a - b) : [main];
   return { mode, phrase, sentenceIndex, tokens, gaps, blanks };
 }
 
